@@ -71,6 +71,12 @@
     .group:hover .face-focus-hover {
       transform: scale(1.36);
     }
+
+    /* Custom Scrollbar Halus untuk Arsip Berita jika daftar sangat panjang */
+    .archive-scroll::-webkit-scrollbar { width: 5px; }
+    .archive-scroll::-webkit-scrollbar-track { background: transparent; }
+    .archive-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    .archive-scroll::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
   </style>
 </head>
 <body class="flex flex-col min-h-screen selection:bg-amber-300 selection:text-slate-950">
@@ -373,7 +379,7 @@
       </div>
     </section>
 
-    <!-- 2. SECTION BERITA & ARTIKEL SEKOLAH -->
+    <!-- 2. SECTION BERITA & ARTIKEL SEKOLAH + SIDEBAR ARSIP BERITA -->
     <section id="berita" class="bg-slate-300/60 border-t-4 border-amber-400 mt-10 py-10 px-4 sm:px-6 relative overflow-hidden">
       <div class="max-w-6xl mx-auto relative z-10">
         <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
@@ -386,14 +392,35 @@
           <span class="text-2xl select-none">🎨🏆📖</span>
         </div>
 
-        <div id="grid-berita" class="grid md:grid-cols-2 gap-5">
-          <div class="bg-slate-50 rounded-3xl border-2 border-amber-300 overflow-hidden animate-pulse">
-            <div class="p-5 space-y-2.5">
-              <div class="h-3 bg-slate-200 rounded w-24"></div>
-              <div class="h-4 bg-slate-200 rounded w-3/4"></div>
-              <div class="h-3 bg-slate-200 rounded w-full"></div>
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          
+          <!-- KOLOM KIRI: Daftar Kartu Berita & Artikel Sekolah (Tampilan Utama) -->
+          <div id="grid-berita" class="lg:col-span-8 space-y-5">
+            <div class="bg-slate-50 rounded-3xl border-2 border-amber-300 overflow-hidden animate-pulse">
+              <div class="p-5 space-y-2.5">
+                <div class="h-3 bg-slate-200 rounded w-24"></div>
+                <div class="h-4 bg-slate-200 rounded w-3/4"></div>
+                <div class="h-3 bg-slate-200 rounded w-full"></div>
+              </div>
             </div>
           </div>
+
+          <!-- SIDEBAR KANAN: Arsip Berita & Artikel Terbaru -> Terlama -->
+          <aside class="lg:col-span-4 bg-slate-50 rounded-3xl border-4 border-sky-300/90 p-5 sm:p-6 playful-card lg:sticky lg:top-24">
+            <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-dashed border-slate-300">
+              <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+                <span>🗂️</span> Arsip Berita
+              </h3>
+              <span class="text-[11px] font-extrabold bg-sky-100 text-sky-900 border border-sky-300 px-2.5 py-0.5 rounded-full">
+                Terbaru → Terlama
+              </span>
+            </div>
+
+            <div id="arsip-berita-list" class="divide-y divide-slate-200/90 max-h-[560px] overflow-y-auto pr-1 archive-scroll">
+              <p class="text-xs text-slate-500 font-semibold py-2">Memuat daftar arsip...</p>
+            </div>
+          </aside>
+
         </div>
       </div>
     </section>
@@ -558,34 +585,51 @@
     </article>
   </section>
 
-  <!-- ==================== HALAMAN FULLPAGE BACA BERITA (GAMBAR DI SAMPING KIRI) ==================== -->
-  <section id="berita-detail-view" class="hidden flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+  <!-- ==================== HALAMAN FULLPAGE BACA BERITA + SIDEBAR ARSIP ==================== -->
+  <section id="berita-detail-view" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
     <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-sky-900 hover:text-sky-950 bg-slate-50 border-2 border-sky-300 px-4 py-2 rounded-full shadow-2xs mb-6 transition">
       <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
     </button>
 
-    <article class="bg-slate-50 rounded-[2rem] overflow-hidden border-4 border-amber-400 playful-card p-5 sm:p-8">
-      <div id="full-baca-layout" class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
-        <div id="full-baca-foto-wrap" class="hidden md:col-span-5 bg-white rounded-3xl border-2 border-amber-300 overflow-hidden shadow-xs p-2">
-          <img id="full-baca-foto" src="" alt="Foto Dokumentasi Berita" class="w-full h-auto max-h-[540px] object-contain rounded-2xl mx-auto block">
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <!-- Konten Artikel Utama -->
+      <article class="lg:col-span-8 bg-slate-50 rounded-[2rem] overflow-hidden border-4 border-amber-400 playful-card p-5 sm:p-8">
+        <div id="full-baca-layout" class="space-y-5">
+          <div id="full-baca-foto-wrap" class="hidden bg-white rounded-3xl border-2 border-amber-300 overflow-hidden shadow-xs p-2">
+            <img id="full-baca-foto" src="" alt="Foto Dokumentasi Berita" class="w-full h-auto max-h-[480px] object-contain rounded-2xl mx-auto block">
+          </div>
+
+          <div id="full-baca-text-wrap" class="flex flex-col">
+            <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-600 mb-3">
+              <span id="full-baca-kat" class="bg-amber-300 text-slate-950 font-extrabold px-3.5 py-1 rounded-full"></span>
+              <span class="flex items-center gap-1.5 font-bold"><i class="fa-regular fa-calendar text-sky-700"></i> <span id="full-baca-tgl"></span></span>
+            </div>
+            <h2 id="full-baca-judul" class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4 leading-snug"></h2>
+            <div id="full-baca-isi" class="text-sm sm:text-base text-slate-700 font-semibold leading-relaxed whitespace-pre-line"></div>
+
+            <div class="mt-8 pt-6 border-t-2 border-dashed border-slate-300 flex justify-between items-center">
+              <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white bg-sky-700 hover:bg-sky-800 px-5 py-2.5 rounded-full shadow-xs transition">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sidebar Arsip Berita di Halaman Baca -->
+      <aside class="lg:col-span-4 bg-slate-50 rounded-3xl border-4 border-sky-300/90 p-5 sm:p-6 playful-card lg:sticky lg:top-24">
+        <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-dashed border-slate-300">
+          <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+            <span>📰</span> Artikel Terbaru
+          </h3>
+          <span class="text-[11px] font-extrabold bg-sky-100 text-sky-900 border border-sky-300 px-2.5 py-0.5 rounded-full">
+            Arsip
+          </span>
         </div>
 
-        <div id="full-baca-text-wrap" class="md:col-span-12 flex flex-col">
-          <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-600 mb-3">
-            <span id="full-baca-kat" class="bg-amber-300 text-slate-950 font-extrabold px-3.5 py-1 rounded-full"></span>
-            <span class="flex items-center gap-1.5 font-bold"><i class="fa-regular fa-calendar text-sky-700"></i> <span id="full-baca-tgl"></span></span>
-          </div>
-          <h2 id="full-baca-judul" class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4 leading-snug"></h2>
-          <div id="full-baca-isi" class="text-sm sm:text-base text-slate-700 font-semibold leading-relaxed whitespace-pre-line"></div>
-
-          <div class="mt-8 pt-6 border-t-2 border-dashed border-slate-300 flex justify-between items-center">
-            <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white bg-sky-700 hover:bg-sky-800 px-5 py-2.5 rounded-full shadow-xs transition">
-              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
-            </button>
-          </div>
-        </div>
-      </div>
-    </article>
+        <div id="detail-arsip-berita-list" class="divide-y divide-slate-200/90 max-h-[560px] overflow-y-auto pr-1 archive-scroll"></div>
+      </aside>
+    </div>
   </section>
 
   <!-- ==================== PANEL ADMIN ==================== -->
@@ -1232,26 +1276,69 @@
       switchView('guru-detail');
     }
 
+    function formatTanggalIndonesia(tglStr) {
+      if (!tglStr) return '';
+      const d = new Date(tglStr);
+      if (isNaN(d.getTime())) return tglStr;
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function getSortedBerita() {
+      const rawList = [...(appData.berita || [])];
+      return rawList.sort((a, b) => {
+        const timeA = new Date(a.tanggal || 0).getTime() || 0;
+        const timeB = new Date(b.tanggal || 0).getTime() || 0;
+        if (timeB !== timeA) return timeB - timeA;
+        return String(b.id || '').localeCompare(String(a.id || ''));
+      });
+    }
+
+    function buildArsipHtml(sortedList, activeId = null) {
+      if (sortedList.length === 0) {
+        return `<p class="text-xs text-slate-500 font-semibold py-2">Belum ada arsip berita.</p>`;
+      }
+      return sortedList.map(b => {
+        const isCurrent = activeId && String(b.id) === String(activeId);
+        return `
+          <button type="button" onclick="openFullpageBaca('${b.id}')" class="w-full text-left py-3 first:pt-0 last:pb-0 group block transition">
+            <p class="text-xs sm:text-[13px] font-bold leading-snug transition ${isCurrent ? 'text-amber-700 underline' : 'text-sky-800 group-hover:text-sky-950 group-hover:underline'}">
+              ${b.judul}
+            </p>
+            <p class="text-[11px] text-slate-500 font-semibold mt-1">
+              ${formatTanggalIndonesia(b.tanggal)}
+            </p>
+          </button>
+        `;
+      }).join('');
+    }
+
     function renderPublicBerita() {
       const container = document.getElementById('grid-berita');
-      const list = appData.berita || [];
+      const arsipContainer = document.getElementById('arsip-berita-list');
+      const list = getSortedBerita();
+
+      if (arsipContainer) {
+        arsipContainer.innerHTML = buildArsipHtml(list);
+      }
+
       if (list.length === 0) {
-        container.innerHTML = `<div class="col-span-full bg-slate-50 rounded-3xl border-2 border-amber-300 p-8 text-center text-slate-500 font-bold text-sm">Belum ada artikel yang diterbitkan.</div>`;
+        container.innerHTML = `<div class="bg-slate-50 rounded-3xl border-2 border-amber-300 p-8 text-center text-slate-500 font-bold text-sm">Belum ada artikel yang diterbitkan.</div>`;
         return;
       }
+
       const borderColors = ['border-sky-300', 'border-amber-400', 'border-emerald-300'];
       container.innerHTML = list.map((b, idx) => `
         <article class="bg-slate-50 hover:bg-white rounded-3xl border-2 ${borderColors[idx % borderColors.length]} overflow-hidden playful-card grid grid-cols-1 sm:grid-cols-12 items-stretch">
           ${b.foto ? `
-          <div onclick="openFullpageBaca('${b.id}')" class="sm:col-span-5 bg-slate-200 overflow-hidden border-b-2 sm:border-b-0 sm:border-r-2 border-slate-200 cursor-pointer group min-h-[150px]">
+          <div onclick="openFullpageBaca('${b.id}')" class="sm:col-span-5 bg-slate-200 overflow-hidden border-b-2 sm:border-b-0 sm:border-r-2 border-slate-200 cursor-pointer group min-h-[160px]">
             <img loading="lazy" decoding="async" src="${getThumbUrl(b.foto, 600)}" alt="${b.judul}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
           </div>` : ''}
           <div class="${b.foto ? 'sm:col-span-7' : 'sm:col-span-12'} p-5 flex flex-col">
             <div class="flex items-center justify-between gap-2 text-[11px] text-slate-600 font-bold mb-2.5">
               <span class="${getBadgeColor(b.kategori)} font-extrabold text-[11px] px-3 py-0.5 rounded-full flex items-center gap-1">${getBadgeEmoji(b.kategori)} ${b.kategori}</span>
-              <span class="flex items-center gap-1"><i class="fa-regular fa-calendar text-sky-700"></i> ${b.tanggal}</span>
+              <span class="flex items-center gap-1"><i class="fa-regular fa-calendar text-sky-700"></i> ${formatTanggalIndonesia(b.tanggal)}</span>
             </div>
-            <h3 class="font-bold text-slate-900 text-base mb-2 leading-snug line-clamp-2">${b.judul}</h3>
+            <h3 onclick="openFullpageBaca('${b.id}')" class="font-bold text-slate-900 hover:text-sky-800 cursor-pointer text-base sm:text-lg mb-2 leading-snug line-clamp-2 transition">${b.judul}</h3>
             <p class="text-xs text-slate-600 font-semibold line-clamp-3 mb-4 flex-grow leading-relaxed">${b.isi}</p>
             <button onclick="openFullpageBaca('${b.id}')" class="text-sky-800 hover:text-sky-950 font-extrabold text-xs inline-flex items-center gap-1.5 mt-auto group">
               📖 Baca Selengkapnya <i class="fa-solid fa-circle-arrow-right group-hover:translate-x-1 transition"></i>
@@ -1262,25 +1349,28 @@
     }
 
     function openFullpageBaca(id) {
-      const item = appData.berita.find(b => b.id === id);
+      const sortedList = getSortedBerita();
+      const item = sortedList.find(b => String(b.id) === String(id));
       if (!item) return;
+
       const fotoWrap = document.getElementById('full-baca-foto-wrap');
       const fotoEl = document.getElementById('full-baca-foto');
-      const textWrap = document.getElementById('full-baca-text-wrap');
+      const detailArsipContainer = document.getElementById('detail-arsip-berita-list');
+
+      if (detailArsipContainer) {
+        detailArsipContainer.innerHTML = buildArsipHtml(sortedList, item.id);
+      }
 
       if (item.foto) {
         fotoEl.src = getThumbUrl(item.foto, 1000);
         fotoWrap.classList.remove('hidden');
-        textWrap.classList.remove('md:col-span-12');
-        textWrap.classList.add('md:col-span-7');
       } else {
         fotoEl.src = '';
         fotoWrap.classList.add('hidden');
-        textWrap.classList.remove('md:col-span-7');
-        textWrap.classList.add('md:col-span-12');
       }
+
       document.getElementById('full-baca-kat').innerText = item.kategori;
-      document.getElementById('full-baca-tgl').innerText = item.tanggal;
+      document.getElementById('full-baca-tgl').innerText = formatTanggalIndonesia(item.tanggal);
       document.getElementById('full-baca-judul').innerText = item.judul;
       document.getElementById('full-baca-isi').innerText = item.isi;
       switchView('berita-detail');
@@ -1450,7 +1540,7 @@
         </tr>
       `).join('');
 
-      document.getElementById('admin-table-berita').innerHTML = appData.berita.map(b => `
+      document.getElementById('admin-table-berita').innerHTML = getSortedBerita().map(b => `
         <tr class="hover:bg-white">
           <td class="py-2.5 pr-2">
             <div class="font-bold text-slate-900 line-clamp-1">${b.judul}</div>
