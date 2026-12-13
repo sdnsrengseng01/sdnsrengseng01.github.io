@@ -27,7 +27,6 @@
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     
-    /* Hero Gradient Biru Samudra Adem (Tidak Silau) */
     .hero-pattern {
       background: linear-gradient(135deg, #0C4A6E 0%, #0369A1 55%, #0284C7 100%);
       position: relative;
@@ -37,7 +36,6 @@
       background-size: 26px 26px;
     }
 
-    /* Kartu Playful 3D Ringan */
     .playful-card {
       box-shadow: 0 6px 0 rgba(15, 23, 42, 0.08);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -47,7 +45,6 @@
       box-shadow: 0 9px 0 rgba(15, 23, 42, 0.12);
     }
 
-    /* Animasi Melayang Lucu */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-7px) rotate(2deg); }
@@ -60,7 +57,6 @@
     .animate-float-delay { animation: floatSlow 4.5s ease-in-out 1.5s infinite; }
     .animate-bounce-gentle { animation: bounceGentle 2.8s ease-in-out infinite; }
 
-    /* Fokus & zoom khusus ke area wajah untuk pasfoto di halaman depan */
     .face-focus {
       object-fit: cover;
       object-position: 50% 18%;
@@ -74,7 +70,10 @@
 </head>
 <body class="flex flex-col min-h-screen selection:bg-amber-300 selection:text-slate-950">
 
-  <!-- LOADING OVERLAY (Hanya untuk aksi admin) -->
+  <!-- DATA INJEKSI AMAN (TIDAK AKAN ERROR DI GITHUB PAGES) -->
+  <script id="gas-init-data" type="application/json"><?!= initialDataJson ?></script>
+
+  <!-- LOADING OVERLAY -->
   <div id="loader" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex flex-col items-center justify-center">
     <div class="bg-white px-7 py-6 rounded-3xl border-4 border-sky-300 shadow-xl flex flex-col items-center">
       <div class="relative flex items-center justify-center">
@@ -132,6 +131,7 @@
       <a href="#profil-ringkas" onclick="switchView('public'); document.getElementById('mobile-menu').classList.add('hidden')" class="block py-2 px-3 rounded-xl hover:bg-amber-100 hover:text-amber-900">🌈 Sambutan & Visi</a>
       <a href="#guru" onclick="switchView('public'); document.getElementById('mobile-menu').classList.add('hidden')" class="block py-2 px-3 rounded-xl hover:bg-emerald-100 hover:text-emerald-900">👩‍🏫 Guru & Tendik</a>
       <a href="#berita" onclick="switchView('public'); document.getElementById('mobile-menu').classList.add('hidden')" class="block py-2 px-3 rounded-xl hover:bg-rose-100 hover:text-rose-900">📰 Kabar Sekolah</a>
+      <button onclick="openAdminPanel(); document.getElementById('mobile-menu').classList.add('hidden')" class="w-full text-left py-2 px-3 rounded-xl bg-amber-100 text-amber-900">🔐 Login / Panel Admin</button>
     </div>
   </nav>
 
@@ -142,13 +142,11 @@
     <section id="beranda" class="hero-pattern text-white relative overflow-hidden pt-10 pb-16 sm:pt-12 sm:pb-20 px-4 sm:px-6">
       <div class="hero-dots absolute inset-0 pointer-events-none"></div>
       
-      <!-- Dekorasi Awan & Matahari Lucu -->
       <div class="absolute top-4 right-8 text-5xl sm:text-6xl opacity-85 animate-float pointer-events-none select-none">☀️</div>
       <div class="absolute top-12 left-6 text-4xl opacity-25 animate-float-delay pointer-events-none select-none">☁️</div>
       <div class="absolute bottom-14 right-1/3 text-3xl opacity-25 animate-float pointer-events-none select-none">☁️</div>
 
       <div class="max-w-6xl mx-auto relative z-10 grid lg:grid-cols-12 gap-8 items-center">
-        <!-- Teks Sambutan Utama -->
         <div class="lg:col-span-7 text-center lg:text-left">
           <div class="inline-flex items-center gap-2 bg-amber-300 text-slate-950 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold shadow-sm mb-4">
             <span class="animate-bounce-gentle">🎈</span>
@@ -161,7 +159,6 @@
             Ruang informasi ceria bagi ayah, bunda, adik-adik siswa hebat, dan masyarakat untuk mengenal kegiatan seru, bapak/ibu guru penyayang, serta prestasi sekolah kita! 🚀📚
           </p>
 
-          <!-- Badge Ikon Lucu -->
           <div class="mt-5 flex flex-wrap justify-center lg:justify-start gap-2.5 text-xs font-extrabold">
             <span class="bg-slate-900/25 backdrop-blur-xs border border-white/25 px-3.5 py-1.5 rounded-full flex items-center gap-1.5">🎨 Kreatif</span>
             <span class="bg-slate-900/25 backdrop-blur-xs border border-white/25 px-3.5 py-1.5 rounded-full flex items-center gap-1.5">📖 Gemar Membaca</span>
@@ -173,20 +170,15 @@
         <div class="lg:col-span-5 flex justify-center">
           <div class="relative w-full max-w-sm bg-slate-900/20 backdrop-blur-xs border-2 border-white/25 rounded-[2rem] p-4 shadow-lg animate-float">
             <svg viewBox="0 0 420 260" class="w-full h-auto drop-shadow-md" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Anak-Anak Sekolah Dasar Ceria">
-              <!-- Pelangi Latar -->
               <path d="M 60 210 A 150 150 0 0 1 360 210" fill="none" stroke="#F87171" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
               <path d="M 74 210 A 136 136 0 0 1 346 210" fill="none" stroke="#FBBF24" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
               <path d="M 88 210 A 122 122 0 0 1 332 210" fill="none" stroke="#34D399" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
-
-              <!-- Awan Kiri & Kanan -->
               <g fill="#F8FAFC">
                 <circle cx="70" cy="70" r="18"/><circle cx="90" cy="65" r="22"/><circle cx="110" cy="72" r="16"/>
                 <rect x="68" y="70" width="44" height="18" rx="9"/>
                 <circle cx="315" cy="58" r="15"/><circle cx="332" cy="53" r="19"/><circle cx="348" cy="60" r="14"/>
                 <rect x="313" y="58" width="37" height="15" rx="7"/>
               </g>
-
-              <!-- Bintang & Pensil Melayang -->
               <polygon points="210,22 215,34 228,35 218,43 221,56 210,49 199,56 202,43 192,35 205,34" fill="#FDE047"/>
               <g transform="translate(42, 115) rotate(-25)">
                 <rect x="0" y="0" width="12" height="36" rx="2" fill="#FBBF24"/>
@@ -194,12 +186,8 @@
                 <polygon points="4,43 8,43 6,46" fill="#1E293B"/>
                 <rect x="0" y="-5" width="12" height="6" rx="2" fill="#F472B6"/>
               </g>
-
-              <!-- Rumput Hijau -->
               <ellipse cx="210" cy="232" rx="190" ry="22" fill="#22C55E"/>
               <ellipse cx="210" cy="236" rx="170" ry="16" fill="#16A34A"/>
-
-              <!-- ANAK 1 (Kiri) -->
               <g transform="translate(95, 92)">
                 <rect x="14" y="68" width="52" height="46" rx="14" fill="#D97706"/>
                 <path d="M 22 68 L 58 68 L 64 108 L 16 108 Z" fill="#F8FAFC"/>
@@ -219,8 +207,6 @@
                 <circle cx="53" cy="46" r="3.5" fill="#FB7185" opacity="0.6"/>
                 <path d="M 33 48 Q 40 56 47 48" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>
               </g>
-
-              <!-- ANAK 2 (Tengah) -->
               <g transform="translate(172, 82)">
                 <path d="M 20 72 L 60 72 L 65 114 L 15 114 Z" fill="#F8FAFC"/>
                 <rect x="17" y="110" width="20" height="32" rx="4" fill="#DC2626"/>
@@ -236,8 +222,6 @@
                 <circle cx="49" cy="43" r="3" fill="#1E293B"/>
                 <path d="M 32 51 Q 40 60 48 51 Z" fill="#DC2626"/>
               </g>
-
-              <!-- ANAK 3 (Kanan) -->
               <g transform="translate(252, 92)">
                 <path d="M 14 42 Q 14 14 40 14 Q 66 14 66 42 L 70 76 L 10 76 Z" fill="#F8FAFC"/>
                 <path d="M 18 72 L 62 72 L 66 105 L 14 105 Z" fill="#F1F5F9"/>
@@ -259,7 +243,6 @@
         </div>
       </div>
 
-      <!-- Gelombang Bawah Hero -->
       <div class="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
         <svg viewBox="0 0 1200 60" preserveAspectRatio="none" class="w-full h-7 sm:h-10 fill-[#E2E8F0]">
           <path d="M0,20 C300,65 900,-15 1200,25 L1200,60 L0,60 Z"></path>
@@ -267,11 +250,9 @@
       </div>
     </section>
 
-    <!-- 1. SECTION SAMBUTAN KEPSEK (KIRI) & VISI MISI (KANAN) -->
+    <!-- 1. SECTION SAMBUTAN KEPSEK & VISI MISI -->
     <section id="profil-ringkas" class="max-w-6xl mx-auto px-4 sm:px-6 mt-4 relative z-20">
       <div class="bg-slate-50 rounded-[2rem] p-5 sm:p-8 border-4 border-sky-300/80 playful-card grid lg:grid-cols-12 gap-6 items-start">
-        
-        <!-- KIRI (5 Kolom): Kartu Sambutan Kepala SD Negeri Srengseng 01 -->
         <div class="lg:col-span-5">
           <div onclick="openFullpageSambutan()" class="bg-gradient-to-br from-emerald-100/80 to-teal-100/80 hover:from-emerald-100 hover:to-teal-100 border-2 border-emerald-400/80 rounded-3xl p-5 cursor-pointer transition group relative overflow-hidden">
             <span class="absolute -right-2 -bottom-2 text-5xl opacity-20 pointer-events-none select-none">🌻</span>
@@ -302,9 +283,7 @@
           </div>
         </div>
 
-        <!-- KANAN (7 Kolom): Visi Sekolah di Atas + Misi Utama 2x2 di Bawah -->
         <div class="lg:col-span-7 space-y-5">
-          <!-- Kotak Visi Sekolah -->
           <div class="bg-gradient-to-r from-amber-200/80 via-amber-100/90 to-orange-200/80 border-2 border-amber-400/80 rounded-3xl p-5 relative overflow-hidden">
             <span class="absolute right-3 top-2 text-3xl opacity-80 pointer-events-none select-none">🌈</span>
             <span class="inline-flex items-center gap-1.5 bg-amber-500 text-slate-950 text-[11px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2.5 shadow-2xs">
@@ -315,7 +294,6 @@
             </p>
           </div>
 
-          <!-- Misi Utama (Grid 2 Kolom x 2 Baris Warna-Warni Adem) -->
           <div>
             <span class="inline-flex items-center gap-1.5 bg-sky-200/80 border border-sky-400/60 text-sky-950 text-[11px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider mb-3.5">
               <span>🎯</span> Misi Utama Kami
@@ -341,7 +319,6 @@
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
@@ -360,7 +337,6 @@
       </div>
 
       <div id="grid-guru" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        <!-- Skeleton Loader Cepat -->
         <div class="bg-slate-50 border-2 border-sky-200 rounded-2xl p-3 flex items-center gap-3 animate-pulse">
           <div class="w-12 h-12 rounded-full bg-slate-200 shrink-0"></div>
           <div class="flex-1 space-y-1.5">
@@ -369,20 +345,6 @@
           </div>
         </div>
         <div class="bg-slate-50 border-2 border-amber-200 rounded-2xl p-3 flex items-center gap-3 animate-pulse">
-          <div class="w-12 h-12 rounded-full bg-slate-200 shrink-0"></div>
-          <div class="flex-1 space-y-1.5">
-            <div class="h-3 bg-slate-200 rounded w-3/4"></div>
-            <div class="h-2.5 bg-slate-200 rounded w-1/2"></div>
-          </div>
-        </div>
-        <div class="bg-slate-50 border-2 border-emerald-200 rounded-2xl p-3 flex items-center gap-3 animate-pulse">
-          <div class="w-12 h-12 rounded-full bg-slate-200 shrink-0"></div>
-          <div class="flex-1 space-y-1.5">
-            <div class="h-3 bg-slate-200 rounded w-3/4"></div>
-            <div class="h-2.5 bg-slate-200 rounded w-1/2"></div>
-          </div>
-        </div>
-        <div class="bg-slate-50 border-2 border-rose-200 rounded-2xl p-3 flex items-center gap-3 animate-pulse">
           <div class="w-12 h-12 rounded-full bg-slate-200 shrink-0"></div>
           <div class="flex-1 space-y-1.5">
             <div class="h-3 bg-slate-200 rounded w-3/4"></div>
@@ -407,20 +369,6 @@
 
         <div id="grid-berita" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           <div class="bg-slate-50 rounded-3xl border-2 border-amber-300 overflow-hidden animate-pulse">
-            <div class="p-5 space-y-2.5">
-              <div class="h-3 bg-slate-200 rounded w-24"></div>
-              <div class="h-4 bg-slate-200 rounded w-3/4"></div>
-              <div class="h-3 bg-slate-200 rounded w-full"></div>
-            </div>
-          </div>
-          <div class="bg-slate-50 rounded-3xl border-2 border-sky-300 overflow-hidden animate-pulse">
-            <div class="p-5 space-y-2.5">
-              <div class="h-3 bg-slate-200 rounded w-24"></div>
-              <div class="h-4 bg-slate-200 rounded w-3/4"></div>
-              <div class="h-3 bg-slate-200 rounded w-full"></div>
-            </div>
-          </div>
-          <div class="bg-slate-50 rounded-3xl border-2 border-emerald-300 overflow-hidden animate-pulse">
             <div class="p-5 space-y-2.5">
               <div class="h-3 bg-slate-200 rounded w-24"></div>
               <div class="h-4 bg-slate-200 rounded w-3/4"></div>
@@ -475,7 +423,7 @@
               <span id="full-guru-motto">-</span>
             </div>
             <div class="pt-2">
-              <strong class="text-slate-900 block mb-1.5">💌 Pesan untuk Siswa & Orang Tua:</strong>
+              <strong class="text-slate-900 block mb-1.5">💌 Quote :</strong>
               <p id="full-guru-pesan" class="bg-amber-100/80 border-2 border-amber-300 rounded-2xl p-3.5 text-slate-800 italic whitespace-pre-line">-</p>
             </div>
           </div>
@@ -526,6 +474,9 @@
     </button>
 
     <article class="bg-slate-50 rounded-[2rem] overflow-hidden border-4 border-amber-400 playful-card">
+      <div id="full-baca-foto-wrap" class="hidden w-full max-h-[420px] bg-slate-200 overflow-hidden border-b-2 border-amber-300">
+        <img id="full-baca-foto" src="" alt="Foto Dokumentasi Berita" class="w-full h-full max-h-[420px] object-cover">
+      </div>
       <div class="p-6 sm:p-10">
         <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-600 mb-4">
           <span id="full-baca-kat" class="bg-amber-300 text-slate-950 font-extrabold px-3.5 py-1 rounded-full"></span>
@@ -679,7 +630,6 @@
           </form>
         </div>
 
-        <!-- Template Preview Nama Guru & Tenaga Kependidikan -->
         <div class="bg-slate-50 p-5 rounded-3xl border-2 border-slate-300 shadow-xs">
           <div class="flex items-center justify-between mb-3">
             <span class="inline-block bg-amber-300 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Template Preview</span>
@@ -748,7 +698,6 @@
           <div>
             <label class="block text-xs font-extrabold text-slate-700 mb-1">Foto Dokumentasi</label>
             <input type="file" id="brt-file" accept="image/*" class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-white">
-            <p class="text-[11px] text-slate-500 mt-1">*Otomatis dioptimalkan agar hemat kuota & cepat dimuat</p>
           </div>
           <div>
             <label class="block text-xs font-extrabold text-slate-700 mb-1">Isi Artikel</label>
@@ -787,7 +736,7 @@
           </div>
           <h3 class="font-bold text-lg text-slate-900">Login Operator</h3>
         </div>
-        <button onclick="document.getElementById('modal-login').classList.add('hidden')" class="text-slate-500 hover:text-slate-800"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <button type="button" onclick="closeLoginModal()" class="text-slate-500 hover:text-slate-800"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <form onsubmit="handleLogin(event)" class="space-y-3.5 text-sm">
         <div>
@@ -797,6 +746,11 @@
         <div>
           <label class="block text-xs font-extrabold text-slate-700 mb-1">Password</label>
           <input type="password" id="login-pass" required class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-sky-700">
+        </div>
+        <div id="gas-url-field-wrap" class="hidden pt-1">
+          <label class="block text-xs font-extrabold text-amber-800 mb-1">URL Web App Apps Script (/exec)</label>
+          <input type="url" id="login-gas-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-amber-50 border border-amber-400 rounded-xl px-3.5 py-2 text-xs focus:outline-sky-700">
+          <p class="text-[11px] text-slate-500 mt-1">Tempel URL Web App Apps Script sekali saja di sini agar terhubung ke Google Sheets.</p>
         </div>
         <button type="submit" class="w-full bg-sky-700 hover:bg-sky-800 text-white font-extrabold py-3 rounded-xl shadow-sm mt-2 transition">Masuk ke Dashboard</button>
       </form>
@@ -812,7 +766,7 @@
         </p>
         <p class="mt-1 text-sky-200/80 font-semibold">&copy; 2026 Hak Cipta Dilindungi. Dikelola oleh Tim IT & Tata Usaha Sekolah.</p>
       </div>
-      <button onclick="openAdminPanel()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2 rounded-full flex items-center gap-2 shadow-xs transition">
+      <button type="button" onclick="openAdminPanel()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2 rounded-full flex items-center gap-2 shadow-xs transition cursor-pointer">
         <i class="fa-solid fa-shield-halved"></i> Login Admin
       </button>
     </div>
@@ -820,16 +774,25 @@
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT KAMU DI BAWAH INI AGAR JALAN DI GITHUB PAGES:
-    const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwf2gTDQPa4cTSu8y8x-MrMZZsiX30PphaiBnf85eQGLNUSihJ9EfV_5qfIepLh9gKa/exec';
+    // TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT KAMU DI BAWAH INI:
+    const DEFAULT_GAS_WEBAPP_URL = 'PASTE_URL_WEB_APP_APPS_SCRIPT_KAMU_DI_SINI';
 
-    const LOCAL_CACHE_KEY = 'sdn_srengseng_01_cache_v2';
+    const LOCAL_CACHE_KEY = 'sdn_srengseng_01_cache_v3';
+    const SAVED_URL_KEY = 'sdn_srengseng_01_gas_url';
     const isGasIframe = (typeof google !== 'undefined' && google.script && google.script.run);
+
+    function getGasUrl() {
+      if (DEFAULT_GAS_WEBAPP_URL && !DEFAULT_GAS_WEBAPP_URL.includes('PASTE_URL')) {
+        return DEFAULT_GAS_WEBAPP_URL.trim();
+      }
+      return (localStorage.getItem(SAVED_URL_KEY) || '').trim();
+    }
 
     let initialInjected = null;
     try {
-      const raw = '<?!= initialDataJson ?>';
-      if (raw && !raw.startsWith('<?')) {
+      const el = document.getElementById('gas-init-data');
+      const raw = el ? el.textContent.trim() : '';
+      if (raw && raw.startsWith('{')) {
         initialInjected = JSON.parse(raw);
       }
     } catch (e) {}
@@ -837,7 +800,6 @@
     let appData = initialInjected || { sambutan: {}, berita: [], guru: [] };
     let isLoggedIn = localStorage.getItem('school_admin_logged') === 'true';
 
-    // Helper Universal: Otomatis pakai google.script.run jika di GAS, atau fetch() jika di GitHub Pages
     function callBackend(action, payloadObj = {}) {
       return new Promise((resolve, reject) => {
         if (isGasIframe) {
@@ -853,10 +815,11 @@
           else if (action === 'saveGuru') runner.saveGuru(payloadObj.payload);
           else if (action === 'deleteGuru') runner.deleteGuru(payloadObj.id);
         } else {
-          if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes('PASTE_URL')) {
-            return reject(new Error('URL Web App Google Apps Script belum diisi di Index.html!'));
+          const targetUrl = getGasUrl();
+          if (!targetUrl) {
+            return reject(new Error('URL Web App Apps Script belum diisi! Silakan tempel URL /exec pada kolom yang tersedia di form login.'));
           }
-          fetch(GAS_WEBAPP_URL, {
+          fetch(targetUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({ action, ...payloadObj })
@@ -880,7 +843,8 @@
     }
 
     document.addEventListener('DOMContentLoaded', function() {
-      document.getElementById('brt-tanggal').valueAsDate = new Date();
+      const tglInput = document.getElementById('brt-tanggal');
+      if (tglInput) tglInput.valueAsDate = new Date();
       if (isLoggedIn) document.getElementById('nav-admin-btn').classList.remove('hidden');
 
       const localCached = localStorage.getItem(LOCAL_CACHE_KEY);
@@ -933,7 +897,6 @@
       syncGuruPreview();
     }
 
-    // ========== RENDER Sambutan Kepala Sekolah ==========
     function renderSambutan() {
       const s = appData.sambutan || {};
       const fotoDefault = 'https://placehold.co/200x200/e0f2fe/0369a1?text=Kepsek';
@@ -965,7 +928,6 @@
       switchView('sambutan');
     }
 
-    // ========== RENDER TAMPILAN PUBLIK ==========
     function getBadgeColor(kat) {
       if (kat === 'Prestasi') return 'bg-amber-300 text-slate-950';
       if (kat === 'Pengumuman') return 'bg-rose-200 text-rose-950';
@@ -1032,6 +994,10 @@
       const borderColors = ['border-sky-300', 'border-amber-400', 'border-emerald-300'];
       container.innerHTML = list.map((b, idx) => `
         <article class="bg-slate-50 hover:bg-white rounded-3xl border-2 ${borderColors[idx % borderColors.length]} overflow-hidden playful-card flex flex-col">
+          ${b.foto ? `
+          <div onclick="openFullpageBaca('${b.id}')" class="w-full h-44 bg-slate-200 overflow-hidden border-b-2 border-slate-200 cursor-pointer group">
+            <img loading="lazy" decoding="async" src="${getThumbUrl(b.foto, 600)}" alt="${b.judul}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+          </div>` : ''}
           <div class="p-5 flex-grow flex flex-col">
             <div class="flex items-center justify-between gap-2 text-[11px] text-slate-600 font-bold mb-2.5">
               <span class="${getBadgeColor(b.kategori)} font-extrabold text-[11px] px-3 py-0.5 rounded-full flex items-center gap-1">${getBadgeEmoji(b.kategori)} ${b.kategori}</span>
@@ -1050,6 +1016,15 @@
     function openFullpageBaca(id) {
       const item = appData.berita.find(b => b.id === id);
       if (!item) return;
+      const fotoWrap = document.getElementById('full-baca-foto-wrap');
+      const fotoEl = document.getElementById('full-baca-foto');
+      if (item.foto) {
+        fotoEl.src = getThumbUrl(item.foto, 1000);
+        fotoWrap.classList.remove('hidden');
+      } else {
+        fotoEl.src = '';
+        fotoWrap.classList.add('hidden');
+      }
       document.getElementById('full-baca-kat').innerText = item.kategori;
       document.getElementById('full-baca-tgl').innerText = item.tanggal;
       document.getElementById('full-baca-judul').innerText = item.judul;
@@ -1062,25 +1037,54 @@
       if (isLoggedIn) {
         switchView('admin');
       } else {
+        const urlWrap = document.getElementById('gas-url-field-wrap');
+        const urlInput = document.getElementById('login-gas-url');
+        if (!isGasIframe && !getGasUrl()) {
+          urlWrap.classList.remove('hidden');
+          urlInput.required = true;
+        } else {
+          urlWrap.classList.add('hidden');
+          urlInput.required = false;
+        }
         document.getElementById('modal-login').classList.remove('hidden');
+        setTimeout(() => document.getElementById('login-user').focus(), 50);
       }
+    }
+
+    function closeLoginModal() {
+      document.getElementById('modal-login').classList.add('hidden');
     }
 
     function handleLogin(e) {
       e.preventDefault();
       const u = document.getElementById('login-user').value;
       const p = document.getElementById('login-pass').value;
+      const customUrl = document.getElementById('login-gas-url').value.trim();
+
+      if (customUrl) {
+        localStorage.setItem(SAVED_URL_KEY, customUrl);
+      }
+
       showLoader('Memverifikasi akun operator...');
       callBackend('login', { username: u, password: p })
         .then(res => {
-          hideLoader();
           if (res && res.success) {
             isLoggedIn = true;
             localStorage.setItem('school_admin_logged', 'true');
-            document.getElementById('modal-login').classList.add('hidden');
+            closeLoginModal();
             document.getElementById('nav-admin-btn').classList.remove('hidden');
-            switchView('admin');
+            return callBackend('getData').then(freshData => {
+              appData = freshData;
+              saveLocalCache(freshData);
+              renderAll();
+              hideLoader();
+              switchView('admin');
+            }).catch(() => {
+              hideLoader();
+              switchView('admin');
+            });
           } else {
+            hideLoader();
             alert((res && res.message) || 'Username atau Password salah!');
           }
         })
@@ -1112,7 +1116,6 @@
       });
     }
 
-    // ========== KOMPRESI GAMBAR OTOMATIS ==========
     function compressImage(file, maxWidth = 900, quality = 0.75) {
       return new Promise((resolve) => {
         if (!file) return resolve(null);
@@ -1134,7 +1137,6 @@
       });
     }
 
-    // ========== SIMPAN Sambutan Kepala Sekolah DI ADMIN ==========
     async function handleSaveSambutan(e) {
       e.preventDefault();
       showLoader('Menyimpan sambutan & foto kepala sekolah...');
@@ -1162,7 +1164,6 @@
         .catch(handleServerError);
     }
 
-    // ========== TEMPLATE PREVIEW GURU DI ADMIN ==========
     function syncGuruPreview(tempFotoUrl = null) {
       const nama = document.getElementById('gru-nama').value.trim();
       const jabatan = document.getElementById('gru-jabatan').value.trim();
@@ -1199,9 +1200,8 @@
       reader.readAsDataURL(file);
     }
 
-    // ========== CRUD BERITA & GURU DI ADMIN ==========
     function renderAdminTables() {
-      document.getElementById('admin-table-guru').innerHTML = appData.guru.map(g => `
+      document.getElementById('admin-table-guru').innerHTML = (appData.guru || []).map(g => `
         <tr class="hover:bg-white">
           <td class="py-3 pr-2 font-bold text-slate-500">${g.urutan}</td>
           <td class="py-3 pr-2"><img loading="lazy" src="${getThumbUrl(g.foto, 100) || 'https://placehold.co/80x80?text=Foto'}" class="w-10 h-12 object-contain bg-white rounded-lg border border-slate-300"></td>
@@ -1216,7 +1216,7 @@
         </tr>
       `).join('');
 
-      document.getElementById('admin-table-berita').innerHTML = appData.berita.map(b => `
+      document.getElementById('admin-table-berita').innerHTML = (appData.berita || []).map(b => `
         <tr class="hover:bg-white">
           <td class="py-3 pr-2">
             <div class="font-bold text-slate-900 line-clamp-1">${b.judul}</div>
