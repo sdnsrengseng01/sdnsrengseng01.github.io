@@ -2,39 +2,1373 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Website Resmi SD Negeri Srengseng 01</title>
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/168--OeOvUvoMR0TcRj9AXGS1ngDfSrmK=w64">
+  <link rel="shortcut icon" type="image/png" href="https://lh3.googleusercontent.com/d/168--OeOvUvoMR0TcRj9AXGS1ngDfSrmK=w64">
+  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/168--OeOvUvoMR0TcRj9AXGS1ngDfSrmK=w180">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://lh3.googleusercontent.com">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap');
+    
+    body { 
+      font-family: 'Nunito', sans-serif; 
+      background-color: #E2E8F0;
+      background-image: radial-gradient(#CBD5E1 1.5px, transparent 1.5px), radial-gradient(#E2E8F0 1.5px, #E9EEF5 1.5px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      color: #1E293B;
+      scroll-behavior: smooth; 
     }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #ffffff;
+    h1, h2, h3, h4, .font-display { font-family: 'Fredoka', sans-serif; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    
+    /* Hero Gradient Biru Samudra Adem (Tidak Silau) */
+    .hero-pattern {
+      background: linear-gradient(135deg, #0C4A6E 0%, #0369A1 55%, #0284C7 100%);
+      position: relative;
     }
-    iframe {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
+    .hero-dots {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 2px, transparent 2px);
+      background-size: 26px 26px;
+    }
+
+    /* Kartu Playful 3D Ringan */
+    .playful-card {
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .playful-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 0 rgba(15, 23, 42, 0.12);
+    }
+
+    /* Animasi Melayang Lucu */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    @keyframes bounceGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+    .animate-float-delay { animation: floatSlow 4.5s ease-in-out 1.5s infinite; }
+    .animate-bounce-gentle { animation: bounceGentle 2.8s ease-in-out infinite; }
+
+    /* Fokus & zoom khusus ke area wajah untuk pasfoto di halaman depan */
+    .face-focus {
+      object-fit: cover;
+      object-position: 50% 18%;
+      transform: scale(1.28);
+      transform-origin: 50% 22%;
+    }
+    .group:hover .face-focus-hover {
+      transform: scale(1.36);
     }
   </style>
 </head>
-<body>
+<body class="flex flex-col min-h-screen selection:bg-amber-300 selection:text-slate-950">
 
-  <!-- GANTI LINK DI DALAM SRC DENGAN LINK WEB APP GOOGLE APPS SCRIPT KAMU -->
-  <iframe 
-    src="https://script.google.com/macros/s/AKfycbyW3xzN8ts0dipHMokr_uaJC8DZ0h3W4FA1DX0TJqXEF0v2SeJiA7fbLq8a8RJ6-3I/exec" 
-    allow="camera; microphone; geolocation; fullscreen; clipboard-read; clipboard-write"
-    loading="eager">
-  </iframe>
+  <!-- LOADING OVERLAY (Hanya untuk aksi admin) -->
+  <div id="loader" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex flex-col items-center justify-center">
+    <div class="bg-white px-7 py-6 rounded-3xl border-4 border-sky-300 shadow-xl flex flex-col items-center">
+      <div class="relative flex items-center justify-center">
+        <div class="w-14 h-14 border-4 border-amber-200 border-t-sky-600 rounded-full animate-spin"></div>
+        <span class="absolute text-lg">🎒</span>
+      </div>
+      <p class="mt-3 text-sm font-extrabold text-slate-800" id="loader-text">Memproses...</p>
+    </div>
+  </div>
 
+  <!-- NAVBAR CERIA ADEM -->
+  <nav class="bg-slate-50/95 backdrop-blur-md border-b-4 border-amber-400 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+      <a href="#beranda" onclick="switchView('public')" class="flex items-center gap-3.5 group">
+        <div class="w-12 h-12 bg-white border-2 border-amber-400 text-sky-700 rounded-2xl flex items-center justify-center font-bold text-xl shadow-xs group-hover:rotate-6 transition overflow-hidden p-1">
+          <img src="https://lh3.googleusercontent.com/d/168--OeOvUvoMR0TcRj9AXGS1ngDfSrmK" alt="Logo SD Negeri Srengseng 01" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+          <i class="fa-solid fa-graduation-cap hidden"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg sm:text-xl text-sky-950 tracking-tight leading-none">SD NEGERI SRENGSENG 01</h1>
+          <p class="text-xs text-amber-700 font-extrabold mt-1 flex items-center gap-1">
+            <span>🌟</span> Ramah Anak, Cerdas & Ceria!
+          </p>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <div class="hidden md:flex items-center gap-2 lg:gap-3 text-sm font-extrabold text-slate-700">
+        <a href="#beranda" onclick="switchView('public')" class="px-3.5 py-2 rounded-full hover:bg-sky-200/70 hover:text-sky-900 transition flex items-center gap-1.5">
+          <span>🏫</span> Beranda
+        </a>
+        <a href="#profil-ringkas" onclick="switchView('public')" class="px-3.5 py-2 rounded-full hover:bg-amber-200/70 hover:text-amber-900 transition flex items-center gap-1.5">
+          <span>🌈</span> Sambutan & Visi
+        </a>
+        <a href="#guru" onclick="switchView('public')" class="px-3.5 py-2 rounded-full hover:bg-emerald-200/70 hover:text-emerald-900 transition flex items-center gap-1.5">
+          <span>👩‍🏫</span> Guru & Tendik
+        </a>
+        <a href="#berita" onclick="switchView('public')" class="px-3.5 py-2 rounded-full hover:bg-rose-200/70 hover:text-rose-900 transition flex items-center gap-1.5">
+          <span>📰</span> Kabar Sekolah
+        </a>
+        <button id="nav-admin-btn" onclick="openAdminPanel()" class="hidden bg-amber-400 hover:bg-amber-500 text-slate-950 px-4 py-2 rounded-full text-xs font-extrabold shadow-xs border-2 border-amber-500 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-sliders"></i> Panel Admin
+        </button>
+      </div>
+
+      <!-- Tombol Menu Mobile -->
+      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden w-10 h-10 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-800 flex items-center justify-center transition" aria-label="Menu">
+        <i class="fa-solid fa-bars text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Dropdown Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t-2 border-amber-300 bg-slate-50 px-4 py-3 space-y-1.5 text-sm font-extrabold text-slate-700">
+      <a href="#beranda" onclick="switchView('public'); document.getElementById('mobile-menu').classList.add('hidden')" class="block py-2 px-3 rounded-xl hover:bg-sky-100 hover:text-sky-900">🏫 Beranda</a>
+      <a href="#profil-ringkas" onclick="switchView('public'); document.getElementById('mobile-menu').classList.add('hidden')" class="block py-2 px-3 rounded-xl hover:bg-amber-100 hover:text-amber-900">🌈 Sambutan & Visi</a>
+      <a href="#guru" onclick="switchView('public'); document.getElementById('mobile-menu').classList.add('hidden')" class="block py-2 px-3 rounded-xl hover:bg-emerald-100 hover:text-emerald-900">👩‍🏫 Guru & Tendik</a>
+      <a href="#berita" onclick="switchView('public'); document.getElementById('mobile-menu').classList.add('hidden')" class="block py-2 px-3 rounded-xl hover:bg-rose-100 hover:text-rose-900">📰 Kabar Sekolah</a>
+    </div>
+  </nav>
+
+  <!-- ==================== TAMPILAN PUBLIK ==================== -->
+  <main id="public-view" class="flex-grow">
+    
+    <!-- HERO SECTION CERIA DENGAN ILUSTRASI ANAK SD -->
+    <section id="beranda" class="hero-pattern text-white relative overflow-hidden pt-10 pb-16 sm:pt-12 sm:pb-20 px-4 sm:px-6">
+      <div class="hero-dots absolute inset-0 pointer-events-none"></div>
+      
+      <!-- Dekorasi Awan & Matahari Lucu -->
+      <div class="absolute top-4 right-8 text-5xl sm:text-6xl opacity-85 animate-float pointer-events-none select-none">☀️</div>
+      <div class="absolute top-12 left-6 text-4xl opacity-25 animate-float-delay pointer-events-none select-none">☁️</div>
+      <div class="absolute bottom-14 right-1/3 text-3xl opacity-25 animate-float pointer-events-none select-none">☁️</div>
+
+      <div class="max-w-6xl mx-auto relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+        <!-- Teks Sambutan Utama -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-amber-300 text-slate-950 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold shadow-sm mb-4">
+            <span class="animate-bounce-gentle">🎈</span>
+            Selamat Datang di Portal Resmi SD Negeri Srengseng 01
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.16] tracking-tight drop-shadow-xs">
+            Tumbuh Bersama dalam Lingkungan Belajar yang <span class="text-amber-300 underline decoration-wavy decoration-amber-400 underline-offset-4">Menyenangkan!</span>
+          </h2>
+          <p class="mt-4 text-sky-100 text-sm sm:text-base font-semibold leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Ruang informasi ceria bagi ayah, bunda, adik-adik siswa hebat, dan masyarakat untuk mengenal kegiatan seru, bapak/ibu guru penyayang, serta prestasi sekolah kita! 🚀📚
+          </p>
+
+          <!-- Badge Ikon Lucu -->
+          <div class="mt-5 flex flex-wrap justify-center lg:justify-start gap-2.5 text-xs font-extrabold">
+            <span class="bg-slate-900/25 backdrop-blur-xs border border-white/25 px-3.5 py-1.5 rounded-full flex items-center gap-1.5">🎨 Kreatif</span>
+            <span class="bg-slate-900/25 backdrop-blur-xs border border-white/25 px-3.5 py-1.5 rounded-full flex items-center gap-1.5">📖 Gemar Membaca</span>
+            <span class="bg-slate-900/25 backdrop-blur-xs border border-white/25 px-3.5 py-1.5 rounded-full flex items-center gap-1.5">🤝 Berakhlak Mulia</span>
+          </div>
+        </div>
+
+        <!-- Ilustrasi SVG Kartun Anak-Anak SD Ceria -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm bg-slate-900/20 backdrop-blur-xs border-2 border-white/25 rounded-[2rem] p-4 shadow-lg animate-float">
+            <svg viewBox="0 0 420 260" class="w-full h-auto drop-shadow-md" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Anak-Anak Sekolah Dasar Ceria">
+              <!-- Pelangi Latar -->
+              <path d="M 60 210 A 150 150 0 0 1 360 210" fill="none" stroke="#F87171" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+              <path d="M 74 210 A 136 136 0 0 1 346 210" fill="none" stroke="#FBBF24" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+              <path d="M 88 210 A 122 122 0 0 1 332 210" fill="none" stroke="#34D399" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+
+              <!-- Awan Kiri & Kanan -->
+              <g fill="#F8FAFC">
+                <circle cx="70" cy="70" r="18"/><circle cx="90" cy="65" r="22"/><circle cx="110" cy="72" r="16"/>
+                <rect x="68" y="70" width="44" height="18" rx="9"/>
+                <circle cx="315" cy="58" r="15"/><circle cx="332" cy="53" r="19"/><circle cx="348" cy="60" r="14"/>
+                <rect x="313" y="58" width="37" height="15" rx="7"/>
+              </g>
+
+              <!-- Bintang & Pensil Melayang -->
+              <polygon points="210,22 215,34 228,35 218,43 221,56 210,49 199,56 202,43 192,35 205,34" fill="#FDE047"/>
+              <g transform="translate(42, 115) rotate(-25)">
+                <rect x="0" y="0" width="12" height="36" rx="2" fill="#FBBF24"/>
+                <polygon points="0,36 12,36 6,46" fill="#FDE68A"/>
+                <polygon points="4,43 8,43 6,46" fill="#1E293B"/>
+                <rect x="0" y="-5" width="12" height="6" rx="2" fill="#F472B6"/>
+              </g>
+
+              <!-- Rumput Hijau -->
+              <ellipse cx="210" cy="232" rx="190" ry="22" fill="#22C55E"/>
+              <ellipse cx="210" cy="236" rx="170" ry="16" fill="#16A34A"/>
+
+              <!-- ANAK 1 (Kiri) -->
+              <g transform="translate(95, 92)">
+                <rect x="14" y="68" width="52" height="46" rx="14" fill="#D97706"/>
+                <path d="M 22 68 L 58 68 L 64 108 L 16 108 Z" fill="#F8FAFC"/>
+                <path d="M 16 104 L 64 104 L 70 134 L 10 134 Z" fill="#DC2626"/>
+                <polygon points="40,68 35,84 40,90 45,84" fill="#B91C1C"/>
+                <path d="M 20 74 Q 2 58 8 42" fill="none" stroke="#FDBA74" stroke-width="9" stroke-linecap="round"/>
+                <path d="M 60 74 Q 76 86 68 100" fill="none" stroke="#FDBA74" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="14" cy="36" r="11" fill="#1E293B"/>
+                <circle cx="66" cy="36" r="11" fill="#1E293B"/>
+                <circle cx="17" cy="27" r="4" fill="#F43F5E"/>
+                <circle cx="63" cy="27" r="4" fill="#F43F5E"/>
+                <circle cx="40" cy="40" r="24" fill="#FDBA74"/>
+                <path d="M 16 36 Q 40 12 64 36 Q 58 14 40 14 Q 22 14 16 36 Z" fill="#1E293B"/>
+                <circle cx="32" cy="40" r="3" fill="#1E293B"/>
+                <circle cx="48" cy="40" r="3" fill="#1E293B"/>
+                <circle cx="27" cy="46" r="3.5" fill="#FB7185" opacity="0.6"/>
+                <circle cx="53" cy="46" r="3.5" fill="#FB7185" opacity="0.6"/>
+                <path d="M 33 48 Q 40 56 47 48" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- ANAK 2 (Tengah) -->
+              <g transform="translate(172, 82)">
+                <path d="M 20 72 L 60 72 L 65 114 L 15 114 Z" fill="#F8FAFC"/>
+                <rect x="17" y="110" width="20" height="32" rx="4" fill="#DC2626"/>
+                <rect x="43" y="110" width="20" height="32" rx="4" fill="#DC2626"/>
+                <polygon points="40,72 35,88 40,94 45,88" fill="#B91C1C"/>
+                <path d="M 18 86 L 40 92 L 40 114 L 18 108 Z" fill="#0284C7" stroke="#F8FAFC" stroke-width="2"/>
+                <path d="M 62 86 L 40 92 L 40 114 L 62 108 Z" fill="#0369A1" stroke="#F8FAFC" stroke-width="2"/>
+                <circle cx="40" cy="42" r="25" fill="#FDBA74"/>
+                <path d="M 15 34 Q 40 10 65 34 Z" fill="#DC2626"/>
+                <path d="M 24 22 L 56 22 L 52 34 L 28 34 Z" fill="#F8FAFC"/>
+                <rect x="14" y="32" width="52" height="5" rx="2.5" fill="#B91C1C"/>
+                <circle cx="31" cy="43" r="3" fill="#1E293B"/>
+                <circle cx="49" cy="43" r="3" fill="#1E293B"/>
+                <path d="M 32 51 Q 40 60 48 51 Z" fill="#DC2626"/>
+              </g>
+
+              <!-- ANAK 3 (Kanan) -->
+              <g transform="translate(252, 92)">
+                <path d="M 14 42 Q 14 14 40 14 Q 66 14 66 42 L 70 76 L 10 76 Z" fill="#F8FAFC"/>
+                <path d="M 18 72 L 62 72 L 66 105 L 14 105 Z" fill="#F1F5F9"/>
+                <path d="M 14 102 L 66 102 L 71 134 L 9 134 Z" fill="#DC2626"/>
+                <path d="M 62 76 Q 78 58 72 42" fill="none" stroke="#F8FAFC" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="72" cy="40" r="5" fill="#FDBA74"/>
+                <circle cx="40" cy="42" r="20" fill="#FDBA74"/>
+                <circle cx="33" cy="41" r="2.8" fill="#1E293B"/>
+                <circle cx="47" cy="41" r="2.8" fill="#1E293B"/>
+                <circle cx="28" cy="47" r="3" fill="#FB7185" opacity="0.6"/>
+                <circle cx="52" cy="47" r="3" fill="#FB7185" opacity="0.6"/>
+                <path d="M 34 49 Q 40 56 46 49" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <p class="text-center text-xs font-extrabold text-amber-200 tracking-wide mt-1">
+              ✨ Belajar Sambil Bermain, Meraih Cita-Cita! ✨
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gelombang Bawah Hero -->
+      <div class="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" class="w-full h-7 sm:h-10 fill-[#E2E8F0]">
+          <path d="M0,20 C300,65 900,-15 1200,25 L1200,60 L0,60 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 1. SECTION SAMBUTAN KEPSEK (KIRI) & VISI MISI (KANAN) -->
+    <section id="profil-ringkas" class="max-w-6xl mx-auto px-4 sm:px-6 mt-4 relative z-20">
+      <div class="bg-slate-50 rounded-[2rem] p-5 sm:p-8 border-4 border-sky-300/80 playful-card grid lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- KIRI (5 Kolom): Kartu Sambutan Kepala SD Negeri Srengseng 01 -->
+        <div class="lg:col-span-5">
+          <div onclick="openFullpageSambutan()" class="bg-gradient-to-br from-emerald-100/80 to-teal-100/80 hover:from-emerald-100 hover:to-teal-100 border-2 border-emerald-400/80 rounded-3xl p-5 cursor-pointer transition group relative overflow-hidden">
+            <span class="absolute -right-2 -bottom-2 text-5xl opacity-20 pointer-events-none select-none">🌻</span>
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl overflow-hidden border-3 border-amber-400 shadow-sm shrink-0 bg-white">
+                <img id="pub-kepsek-foto" src="https://placehold.co/200x200/ecfdf5/065f46?text=Kepsek" alt="Kepala Sekolah" class="w-full h-full face-focus face-focus-hover transition duration-200">
+              </div>
+              <div class="min-w-0">
+                <span class="inline-flex items-center gap-1.5 bg-emerald-700 text-white text-[11px] font-extrabold px-3 py-1 rounded-full mb-1.5 shadow-2xs">
+                  <span>💬</span> Sambutan Kepala Sekolah
+                </span>
+                <h4 id="pub-kepsek-nama" class="font-bold text-slate-900 text-base truncate">Asih Meiyanti, M.Pd.</h4>
+                <p id="pub-kepsek-jabatan" class="text-xs text-emerald-800 font-extrabold truncate">Kepala SD Negeri Srengseng 01</p>
+              </div>
+            </div>
+
+            <h3 id="pub-kepsek-judul" class="font-bold text-slate-900 text-sm sm:text-base mt-4 leading-snug">
+              Membangun Generasi Cerdas, Berkarakter, dan Bahagia Belajar
+            </h3>
+            <p id="pub-kepsek-preview" class="text-xs sm:text-sm text-slate-700 font-semibold line-clamp-2 mt-1.5 leading-relaxed">
+              Memuat sambutan kepala sekolah...
+            </p>
+
+            <div class="mt-4 pt-3 border-t-2 border-dashed border-emerald-300 flex items-center justify-between text-xs sm:text-sm font-extrabold text-emerald-800">
+              <span>📖 Baca Sambutan Lengkap</span>
+              <i class="fa-solid fa-circle-arrow-right text-base group-hover:translate-x-1 transition"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- KANAN (7 Kolom): Visi Sekolah di Atas + Misi Utama 2x2 di Bawah -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Kotak Visi Sekolah -->
+          <div class="bg-gradient-to-r from-amber-200/80 via-amber-100/90 to-orange-200/80 border-2 border-amber-400/80 rounded-3xl p-5 relative overflow-hidden">
+            <span class="absolute right-3 top-2 text-3xl opacity-80 pointer-events-none select-none">🌈</span>
+            <span class="inline-flex items-center gap-1.5 bg-amber-500 text-slate-950 text-[11px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2.5 shadow-2xs">
+              <span>⭐</span> Visi Sekolah
+            </span>
+            <p class="font-bold text-slate-900 text-sm sm:text-lg leading-snug">
+              "Terwujudnya Peserta Didik yang Beriman, Berakhlak Mulia, Cerdas, Terampil, dan Berwawasan Global"
+            </p>
+          </div>
+
+          <!-- Misi Utama (Grid 2 Kolom x 2 Baris Warna-Warni Adem) -->
+          <div>
+            <span class="inline-flex items-center gap-1.5 bg-sky-200/80 border border-sky-400/60 text-sky-950 text-[11px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider mb-3.5">
+              <span>🎯</span> Misi Utama Kami
+            </span>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="flex items-start gap-2.5 bg-sky-100/70 border border-sky-300/80 rounded-2xl p-3">
+                <span class="w-7 h-7 rounded-xl bg-sky-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0 shadow-2xs">1</span>
+                <p class="text-xs sm:text-sm text-slate-800 font-semibold leading-relaxed"><strong class="text-sky-950">Belajar Aktif:</strong> Proses belajar menyenangkan sesuai potensi siswa. 🎨</p>
+              </div>
+              <div class="flex items-start gap-2.5 bg-amber-100/70 border border-amber-300/80 rounded-2xl p-3">
+                <span class="w-7 h-7 rounded-xl bg-amber-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0 shadow-2xs">2</span>
+                <p class="text-xs sm:text-sm text-slate-800 font-semibold leading-relaxed"><strong class="text-amber-950">Budi Pekerti:</strong> Membiasakan sikap religius, santun & disiplin. 💖</p>
+              </div>
+              <div class="flex items-start gap-2.5 bg-emerald-100/70 border border-emerald-300/80 rounded-2xl p-3">
+                <span class="w-7 h-7 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0 shadow-2xs">3</span>
+                <p class="text-xs sm:text-sm text-slate-800 font-semibold leading-relaxed"><strong class="text-emerald-950">Literasi & Numerasi:</strong> Menguatkan nalar kritis & teknologi. 📚</p>
+              </div>
+              <div class="flex items-start gap-2.5 bg-rose-100/70 border border-rose-300/80 rounded-2xl p-3">
+                <span class="w-7 h-7 rounded-xl bg-rose-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0 shadow-2xs">4</span>
+                <p class="text-xs sm:text-sm text-slate-800 font-semibold leading-relaxed"><strong class="text-rose-950">Sinergi Orang Tua:</strong> Kolaborasi erat keluarga & sekolah. 🤝</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. SECTION GURU & TENAGA KEPENDIDIKAN -->
+    <section id="guru" class="max-w-6xl mx-auto px-4 sm:px-6 mt-12">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 bg-amber-300 text-slate-950 font-extrabold text-xs px-3.5 py-1 rounded-full mb-2 shadow-2xs">
+            <span>🍎</span> Keluarga Besar SD Negeri Srengseng 01
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Bapak & Ibu Guru Hebat Kami</h2>
+        </div>
+        <p class="text-xs font-extrabold text-sky-900 bg-slate-50 border-2 border-sky-300 px-3.5 py-1.5 rounded-full">
+          👆 Klik kartu untuk melihat profil & pesan guru!
+        </p>
+      </div>
+
+      <div id="grid-guru" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <!-- Skeleton Loader Cepat -->
+        <div class="bg-slate-50 border-2 border-sky-200 rounded-2xl p-3 flex items-center gap-3 animate-pulse">
+          <div class="w-12 h-12 rounded-full bg-slate-200 shrink-0"></div>
+          <div class="flex-1 space-y-1.5">
+            <div class="h-3 bg-slate-200 rounded w-3/4"></div>
+            <div class="h-2.5 bg-slate-200 rounded w-1/2"></div>
+          </div>
+        </div>
+        <div class="bg-slate-50 border-2 border-amber-200 rounded-2xl p-3 flex items-center gap-3 animate-pulse">
+          <div class="w-12 h-12 rounded-full bg-slate-200 shrink-0"></div>
+          <div class="flex-1 space-y-1.5">
+            <div class="h-3 bg-slate-200 rounded w-3/4"></div>
+            <div class="h-2.5 bg-slate-200 rounded w-1/2"></div>
+          </div>
+        </div>
+        <div class="bg-slate-50 border-2 border-emerald-200 rounded-2xl p-3 flex items-center gap-3 animate-pulse">
+          <div class="w-12 h-12 rounded-full bg-slate-200 shrink-0"></div>
+          <div class="flex-1 space-y-1.5">
+            <div class="h-3 bg-slate-200 rounded w-3/4"></div>
+            <div class="h-2.5 bg-slate-200 rounded w-1/2"></div>
+          </div>
+        </div>
+        <div class="bg-slate-50 border-2 border-rose-200 rounded-2xl p-3 flex items-center gap-3 animate-pulse">
+          <div class="w-12 h-12 rounded-full bg-slate-200 shrink-0"></div>
+          <div class="flex-1 space-y-1.5">
+            <div class="h-3 bg-slate-200 rounded w-3/4"></div>
+            <div class="h-2.5 bg-slate-200 rounded w-1/2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION BERITA & ARTIKEL SEKOLAH -->
+    <section id="berita" class="bg-slate-300/60 border-t-4 border-amber-400 mt-14 py-12 px-4 sm:px-6 relative overflow-hidden">
+      <div class="max-w-6xl mx-auto relative z-10">
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 bg-rose-600 text-white font-extrabold text-xs px-3.5 py-1 rounded-full mb-2 shadow-2xs">
+              <span>📣</span> Kabar & Kegiatan Seru
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Berita & Artikel Sekolah</h2>
+          </div>
+          <span class="text-2xl select-none">🎨🏆📖</span>
+        </div>
+
+        <div id="grid-berita" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="bg-slate-50 rounded-3xl border-2 border-amber-300 overflow-hidden animate-pulse">
+            <div class="p-5 space-y-2.5">
+              <div class="h-3 bg-slate-200 rounded w-24"></div>
+              <div class="h-4 bg-slate-200 rounded w-3/4"></div>
+              <div class="h-3 bg-slate-200 rounded w-full"></div>
+            </div>
+          </div>
+          <div class="bg-slate-50 rounded-3xl border-2 border-sky-300 overflow-hidden animate-pulse">
+            <div class="p-5 space-y-2.5">
+              <div class="h-3 bg-slate-200 rounded w-24"></div>
+              <div class="h-4 bg-slate-200 rounded w-3/4"></div>
+              <div class="h-3 bg-slate-200 rounded w-full"></div>
+            </div>
+          </div>
+          <div class="bg-slate-50 rounded-3xl border-2 border-emerald-300 overflow-hidden animate-pulse">
+            <div class="p-5 space-y-2.5">
+              <div class="h-3 bg-slate-200 rounded w-24"></div>
+              <div class="h-4 bg-slate-200 rounded w-3/4"></div>
+              <div class="h-3 bg-slate-200 rounded w-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== HALAMAN FULLPAGE IDENTITAS GURU / TENDIK ==================== -->
+  <section id="guru-detail-view" class="hidden flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-sky-900 hover:text-sky-950 bg-slate-50 border-2 border-sky-300 px-4 py-2 rounded-full shadow-2xs mb-6 transition">
+      <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+    </button>
+
+    <div class="bg-slate-50 rounded-[2rem] overflow-hidden border-4 border-amber-400 playful-card p-6 sm:p-10">
+      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
+        <div class="w-full max-w-[220px] sm:max-w-[250px] rounded-3xl overflow-hidden border-4 border-sky-300 shadow-md bg-white shrink-0">
+          <img id="full-guru-foto" src="" alt="Foto Guru" class="w-full h-auto block object-contain">
+        </div>
+        <div class="flex-1 w-full text-center sm:text-left space-y-3">
+          <span id="full-guru-kategori" class="inline-block text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full bg-amber-300 text-slate-950"></span>
+          <h2 id="full-guru-nama" class="text-2xl sm:text-3xl font-bold text-slate-900 leading-tight"></h2>
+          <p id="full-guru-jabatan" class="text-sm sm:text-base font-extrabold text-sky-700"></p>
+          <div class="pt-3 border-t-2 border-dashed border-slate-300 text-xs sm:text-sm text-slate-700 font-semibold space-y-2 text-left">
+            <div class="grid grid-cols-[142px_10px_1fr] sm:grid-cols-[160px_12px_1fr] items-baseline">
+              <strong class="text-slate-900">🏫 Unit Kerja</strong>
+              <strong class="text-slate-900">:</strong>
+              <span>SD Negeri Srengseng 01</span>
+            </div>
+            <div class="grid grid-cols-[142px_10px_1fr] sm:grid-cols-[160px_12px_1fr] items-baseline">
+              <strong class="text-slate-900">🔢 No. Urut Data</strong>
+              <strong class="text-slate-900">:</strong>
+              <span id="full-guru-urutan"></span>
+            </div>
+            <div class="grid grid-cols-[142px_10px_1fr] sm:grid-cols-[160px_12px_1fr] items-baseline">
+              <strong class="text-slate-900">🎓 Pendidikan</strong>
+              <strong class="text-slate-900">:</strong>
+              <span id="full-guru-pendidikan">-</span>
+            </div>
+            <div class="grid grid-cols-[142px_10px_1fr] sm:grid-cols-[160px_12px_1fr] items-baseline">
+              <strong class="text-slate-900">🎨 Hobi</strong>
+              <strong class="text-slate-900">:</strong>
+              <span id="full-guru-hobi">-</span>
+            </div>
+            <div class="grid grid-cols-[142px_10px_1fr] sm:grid-cols-[160px_12px_1fr] items-baseline">
+              <strong class="text-slate-900">⭐ Motto</strong>
+              <strong class="text-slate-900">:</strong>
+              <span id="full-guru-motto">-</span>
+            </div>
+            <div class="pt-2">
+              <strong class="text-slate-900 block mb-1.5">💌 Pesan untuk Siswa & Orang Tua:</strong>
+              <p id="full-guru-pesan" class="bg-amber-100/80 border-2 border-amber-300 rounded-2xl p-3.5 text-slate-800 italic whitespace-pre-line">-</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t-2 border-dashed border-slate-300 flex justify-between items-center">
+        <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white bg-sky-700 hover:bg-sky-800 px-5 py-2.5 rounded-full shadow-xs transition">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN FULLPAGE Sambutan Kepala Sekolah ==================== -->
+  <section id="sambutan-view" class="hidden flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-sky-900 hover:text-sky-950 bg-slate-50 border-2 border-sky-300 px-4 py-2 rounded-full shadow-2xs mb-6 transition">
+      <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+    </button>
+
+    <article class="bg-slate-50 rounded-[2rem] overflow-hidden border-4 border-sky-300 playful-card">
+      <div class="hero-pattern text-white p-6 sm:p-10 flex flex-col sm:flex-row items-center sm:items-center gap-5 text-center sm:text-left">
+        <img id="full-sambutan-foto" src="" alt="Kepala Sekolah" class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-cover object-top border-4 border-amber-300 bg-sky-950 shrink-0 shadow-md">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-amber-300 text-slate-950 px-3.5 py-1 rounded-full mb-2">🌟 Sambutan Resmi Kepala Sekolah</span>
+          <h3 id="full-sambutan-nama" class="font-bold text-xl sm:text-2xl leading-tight"></h3>
+          <p id="full-sambutan-jabatan" class="text-xs sm:text-sm text-sky-100 font-bold mt-1"></p>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-10">
+        <h2 id="full-sambutan-judul" class="text-xl sm:text-3xl font-bold text-slate-900 mb-6 leading-snug"></h2>
+        <div id="full-sambutan-isi" class="text-sm sm:text-base text-slate-700 font-semibold leading-relaxed whitespace-pre-line"></div>
+
+        <div class="mt-8 pt-6 border-t-2 border-dashed border-slate-300 flex justify-between items-center">
+          <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white bg-sky-700 hover:bg-sky-800 px-5 py-2.5 rounded-full shadow-xs transition">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== HALAMAN FULLPAGE BACA BERITA ==================== -->
+  <section id="berita-detail-view" class="hidden flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-sky-900 hover:text-sky-950 bg-slate-50 border-2 border-sky-300 px-4 py-2 rounded-full shadow-2xs mb-6 transition">
+      <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+    </button>
+
+    <article class="bg-slate-50 rounded-[2rem] overflow-hidden border-4 border-amber-400 playful-card">
+      <div class="p-6 sm:p-10">
+        <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-600 mb-4">
+          <span id="full-baca-kat" class="bg-amber-300 text-slate-950 font-extrabold px-3.5 py-1 rounded-full"></span>
+          <span class="flex items-center gap-1.5 font-bold"><i class="fa-regular fa-calendar text-sky-700"></i> <span id="full-baca-tgl"></span></span>
+        </div>
+        <h2 id="full-baca-judul" class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6 leading-snug"></h2>
+        <div id="full-baca-isi" class="text-sm sm:text-base text-slate-700 font-semibold leading-relaxed whitespace-pre-line"></div>
+
+        <div class="mt-8 pt-6 border-t-2 border-dashed border-slate-300 flex justify-between items-center">
+          <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white bg-sky-700 hover:bg-sky-800 px-5 py-2.5 rounded-full shadow-xs transition">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== PANEL ADMIN ==================== -->
+  <section id="admin-view" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+    <div class="bg-slate-50 rounded-3xl shadow-xs border-2 border-sky-300 p-6 mb-6 flex flex-wrap justify-between items-center gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-sky-200 text-sky-900 flex items-center justify-center text-xl">
+          <i class="fa-solid fa-user-shield"></i>
+        </div>
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Dashboard Operator Sekolah</h2>
+          <p class="text-xs text-slate-600 font-semibold">Kelola sambutan kepala sekolah, data guru/tendik, dan artikel berita</p>
+        </div>
+      </div>
+      <div class="flex gap-2.5">
+        <button onclick="switchView('public')" class="bg-white hover:bg-sky-100 text-sky-900 border-2 border-sky-300 px-4 py-2.5 rounded-xl text-xs font-extrabold transition">
+          <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i> Lihat Web Publik
+        </button>
+        <button onclick="logoutAdmin()" class="bg-rose-100 hover:bg-rose-200 text-rose-800 border-2 border-rose-300 px-4 py-2.5 rounded-xl text-xs font-extrabold transition">
+          <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Keluar
+        </button>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-2.5 mb-6">
+      <button onclick="switchAdminTab('sambutan')" id="tab-btn-sambutan" class="bg-sky-700 text-white px-5 py-2.5 rounded-2xl text-sm font-extrabold shadow-xs transition">
+        <i class="fa-solid fa-user-tie mr-1.5"></i> Sambutan Kepala Sekolah
+      </button>
+      <button onclick="switchAdminTab('guru')" id="tab-btn-guru" class="bg-slate-50 text-slate-700 border-2 border-slate-300 hover:bg-white px-5 py-2.5 rounded-2xl text-sm font-extrabold transition">
+        <i class="fa-solid fa-users mr-1.5"></i> Kelola Guru & Tendik
+      </button>
+      <button onclick="switchAdminTab('berita')" id="tab-btn-berita" class="bg-slate-50 text-slate-700 border-2 border-slate-300 hover:bg-white px-5 py-2.5 rounded-2xl text-sm font-extrabold transition">
+        <i class="fa-solid fa-newspaper mr-1.5"></i> Kelola Berita & Artikel
+      </button>
+    </div>
+
+    <!-- TAB 1: KELOLA SAMBUTAN KEPALA SEKOLAH -->
+    <div id="admin-tab-sambutan" class="grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 bg-slate-50 p-6 sm:p-8 rounded-3xl border-2 border-slate-300 shadow-xs">
+        <h3 class="font-bold text-base text-slate-900 mb-4">Edit Sambutan & Foto Kepala Sekolah</h3>
+        <form onsubmit="handleSaveSambutan(event)" class="space-y-4 text-sm">
+          <input type="hidden" id="kepsek-existing-foto">
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Nama Kepala Sekolah & Gelar</label>
+              <input type="text" id="kepsek-nama" required class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-sky-700">
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Keterangan Jabatan</label>
+              <input type="text" id="kepsek-jabatan" required class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-sky-700">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Judul Sambutan</label>
+            <input type="text" id="kepsek-judul" required class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-sky-700">
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Ganti / Upload Foto Kepala Sekolah</label>
+            <input type="file" id="kepsek-file" accept="image/*" class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-white">
+            <p class="text-[11px] text-slate-500 mt-1">*Biarkan kosong jika tidak ingin mengganti foto saat ini</p>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Isi Kata Sambutan Lengkap</label>
+            <textarea id="kepsek-isi" rows="7" required class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-sky-700"></textarea>
+          </div>
+          <button type="submit" class="bg-sky-700 hover:bg-sky-800 text-white font-extrabold px-6 py-3 rounded-xl shadow-xs transition">
+            <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Perubahan Sambutan
+          </button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-5 bg-slate-50 p-6 sm:p-8 rounded-3xl border-2 border-slate-300 shadow-xs h-fit text-center">
+        <span class="inline-block bg-amber-300 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full mb-4">Foto Terpasang Saat Ini</span>
+        <div class="w-48 h-48 mx-auto rounded-3xl overflow-hidden border-4 border-sky-200 shadow-md bg-white">
+          <img id="admin-kepsek-preview" src="https://placehold.co/400x400/e0f2fe/0369a1?text=Foto+Kepsek" class="w-full h-full object-cover object-top">
+        </div>
+        <h4 id="admin-kepsek-preview-nama" class="font-bold text-slate-900 text-base mt-4">Nama Kepala Sekolah</h4>
+        <p id="admin-kepsek-preview-jabatan" class="text-xs text-sky-800 font-bold mt-0.5">Kepala Sekolah</p>
+      </div>
+    </div>
+
+    <!-- TAB 2: KELOLA GURU & TENDIK -->
+    <div id="admin-tab-guru" class="hidden grid lg:grid-cols-3 gap-6">
+      <div class="space-y-5">
+        <div class="bg-slate-50 p-6 rounded-3xl border-2 border-slate-300 shadow-xs">
+          <h3 class="font-bold text-base text-slate-900 mb-4" id="form-guru-title">Tambah Guru / Tendik</h3>
+          <form onsubmit="handleSaveGuru(event)" class="space-y-3.5 text-sm">
+            <input type="hidden" id="gru-id">
+            <input type="hidden" id="gru-existing-foto">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Nama Lengkap & Gelar</label>
+              <input type="text" id="gru-nama" oninput="syncGuruPreview()" placeholder="Contoh: Budi Santoso, S.Pd." required class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-sky-700">
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Jabatan / Tugas Mengajar</label>
+              <input type="text" id="gru-jabatan" oninput="syncGuruPreview()" placeholder="Contoh: Guru Kelas 6A" required class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-sky-700">
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">Kelompok</label>
+                <select id="gru-kategori" onchange="syncGuruPreview()" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white">
+                  <option value="Pimpinan">Pimpinan</option>
+                  <option value="Guru" selected>Guru</option>
+                  <option value="Tendik">Tendik</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">No. Urut Tampil</label>
+                <input type="number" id="gru-urutan" oninput="syncGuruPreview()" value="10" min="1" required class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Pendidikan Terakhir</label>
+              <input type="text" id="gru-pendidikan" oninput="syncGuruPreview()" placeholder="Contoh: S1 Pendidikan Guru Sekolah Dasar" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-sky-700">
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Hobi</label>
+              <input type="text" id="gru-hobi" oninput="syncGuruPreview()" placeholder="Contoh: Membaca, Berkebun" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-sky-700">
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Motto</label>
+              <input type="text" id="gru-motto" oninput="syncGuruPreview()" placeholder="Contoh: Mendidik dengan hati" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-sky-700">
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Pesan-pesan</label>
+              <textarea id="gru-pesan" rows="3" oninput="syncGuruPreview()" placeholder="Tuliskan pesan untuk siswa atau orang tua..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-sky-700"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Foto Profil</label>
+              <input type="file" id="gru-file" onchange="handleGuruFileChange(event)" accept="image/*" class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-white">
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button type="submit" class="flex-1 bg-sky-700 hover:bg-sky-800 text-white font-extrabold py-2.5 rounded-xl shadow-xs transition">Simpan Data</button>
+              <button type="button" onclick="resetFormGuru()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-3.5 py-2.5 rounded-xl font-extrabold transition">Batal</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Template Preview Nama Guru & Tenaga Kependidikan -->
+        <div class="bg-slate-50 p-5 rounded-3xl border-2 border-slate-300 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <span class="inline-block bg-amber-300 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Template Preview</span>
+            <span class="text-[11px] text-slate-500 font-bold">Urut #<span id="preview-guru-urutan">10</span></span>
+          </div>
+          <div class="bg-white border border-slate-300 rounded-2xl p-4 flex items-start gap-4">
+            <div class="w-24 rounded-2xl overflow-hidden border-2 border-slate-200 shadow-xs bg-slate-50 shrink-0">
+              <img id="preview-guru-foto" src="https://placehold.co/150x180/e2e8f0/475569?text=Foto" alt="Preview Guru" class="w-full h-auto block object-contain">
+            </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-800" id="preview-guru-kategori">Guru</div>
+              <h4 id="preview-guru-nama" class="font-bold text-slate-900 text-sm leading-snug">Nama Guru / Tendik</h4>
+              <p id="preview-guru-jabatan" class="text-xs text-slate-600 font-semibold">Jabatan / Tugas Mengajar</p>
+              <div class="pt-2 border-t border-slate-200 text-[11px] text-slate-600 space-y-0.5">
+                <p><strong class="text-slate-800">Pendidikan:</strong> <span id="preview-guru-pendidikan">-</span></p>
+                <p><strong class="text-slate-800">Hobi:</strong> <span id="preview-guru-hobi">-</span></p>
+                <p><strong class="text-slate-800">Motto:</strong> <span id="preview-guru-motto">-</span></p>
+                <p><strong class="text-slate-800">Pesan:</strong> <span id="preview-guru-pesan" class="italic">-</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2 bg-slate-50 p-6 rounded-3xl border-2 border-slate-300 shadow-xs overflow-x-auto h-fit">
+        <h3 class="font-bold text-base text-slate-900 mb-4">Daftar Guru & Tenaga Kependidikan</h3>
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-slate-300 text-xs text-slate-500 uppercase">
+              <th class="pb-3">Urut</th>
+              <th class="pb-3">Foto</th>
+              <th class="pb-3">Nama & Jabatan</th>
+              <th class="pb-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-guru" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: KELOLA BERITA -->
+    <div id="admin-tab-berita" class="hidden grid lg:grid-cols-3 gap-6">
+      <div class="bg-slate-50 p-6 rounded-3xl border-2 border-slate-300 shadow-xs h-fit">
+        <h3 class="font-bold text-base text-slate-900 mb-4" id="form-berita-title">Tulis Artikel Baru</h3>
+        <form onsubmit="handleSaveBerita(event)" class="space-y-3.5 text-sm">
+          <input type="hidden" id="brt-id">
+          <input type="hidden" id="brt-existing-foto">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Judul Artikel</label>
+            <input type="text" id="brt-judul" required placeholder="Masukkan judul kegiatan/pengumuman..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-sky-700">
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Kategori</label>
+              <select id="brt-kategori" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white">
+                <option value="Kegiatan">Kegiatan</option>
+                <option value="Pengumuman">Pengumuman</option>
+                <option value="Prestasi">Prestasi</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Tanggal</label>
+              <input type="date" id="brt-tanggal" required class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Foto Dokumentasi</label>
+            <input type="file" id="brt-file" accept="image/*" class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-white">
+            <p class="text-[11px] text-slate-500 mt-1">*Otomatis dioptimalkan agar hemat kuota & cepat dimuat</p>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Isi Artikel</label>
+            <textarea id="brt-isi" rows="5" required placeholder="Tuliskan detail berita di sini..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-sky-700"></textarea>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button type="submit" class="flex-1 bg-sky-700 hover:bg-sky-800 text-white font-extrabold py-2.5 rounded-xl shadow-xs transition">Simpan & Terbitkan</button>
+            <button type="button" onclick="resetFormBerita()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-3.5 py-2.5 rounded-xl font-extrabold transition">Batal</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="lg:col-span-2 bg-slate-50 p-6 rounded-3xl border-2 border-slate-300 shadow-xs overflow-x-auto">
+        <h3 class="font-bold text-base text-slate-900 mb-4">Daftar Artikel Terbit</h3>
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-slate-300 text-xs text-slate-500 uppercase">
+              <th class="pb-3">Judul & Tanggal</th>
+              <th class="pb-3">Kategori</th>
+              <th class="pb-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-berita" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL LOGIN ADMIN -->
+  <div id="modal-login" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-50 max-w-sm w-full rounded-3xl border-4 border-sky-400 p-7 shadow-2xl">
+      <div class="flex justify-between items-center mb-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-sky-200 text-sky-900 flex items-center justify-center">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900">Login Operator</h3>
+        </div>
+        <button onclick="document.getElementById('modal-login').classList.add('hidden')" class="text-slate-500 hover:text-slate-800"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="handleLogin(event)" class="space-y-3.5 text-sm">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Username</label>
+          <input type="text" id="login-user" required class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-sky-700">
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Password</label>
+          <input type="password" id="login-pass" required class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-sky-700">
+        </div>
+        <button type="submit" class="w-full bg-sky-700 hover:bg-sky-800 text-white font-extrabold py-3 rounded-xl shadow-sm mt-2 transition">Masuk ke Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER CERIA ADEM -->
+  <footer class="bg-sky-950 text-sky-100 py-10 px-4 sm:px-6 text-xs mt-auto border-t-4 border-amber-400">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-display font-bold text-white text-base flex items-center justify-center sm:justify-start gap-2">
+          <span>🏫</span> SD NEGERI SRENGSENG 01
+        </p>
+        <p class="mt-1 text-sky-200/80 font-semibold">&copy; 2026 Hak Cipta Dilindungi. Dikelola oleh Tim IT & Tata Usaha Sekolah.</p>
+      </div>
+      <button onclick="openAdminPanel()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2 rounded-full flex items-center gap-2 shadow-xs transition">
+        <i class="fa-solid fa-shield-halved"></i> Login Admin
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT KAMU DI BAWAH INI AGAR JALAN DI GITHUB PAGES:
+    const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwf2gTDQPa4cTSu8y8x-MrMZZsiX30PphaiBnf85eQGLNUSihJ9EfV_5qfIepLh9gKa/exec';
+
+    const LOCAL_CACHE_KEY = 'sdn_srengseng_01_cache_v2';
+    const isGasIframe = (typeof google !== 'undefined' && google.script && google.script.run);
+
+    let initialInjected = null;
+    try {
+      const raw = '<?!= initialDataJson ?>';
+      if (raw && !raw.startsWith('<?')) {
+        initialInjected = JSON.parse(raw);
+      }
+    } catch (e) {}
+
+    let appData = initialInjected || { sambutan: {}, berita: [], guru: [] };
+    let isLoggedIn = localStorage.getItem('school_admin_logged') === 'true';
+
+    // Helper Universal: Otomatis pakai google.script.run jika di GAS, atau fetch() jika di GitHub Pages
+    function callBackend(action, payloadObj = {}) {
+      return new Promise((resolve, reject) => {
+        if (isGasIframe) {
+          const runner = google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(reject);
+
+          if (action === 'getData') runner.getInitialData();
+          else if (action === 'login') runner.verifyLogin(payloadObj.username, payloadObj.password);
+          else if (action === 'saveSambutan') runner.saveSambutan(payloadObj.payload);
+          else if (action === 'saveBerita') runner.saveBerita(payloadObj.payload);
+          else if (action === 'deleteBerita') runner.deleteBerita(payloadObj.id);
+          else if (action === 'saveGuru') runner.saveGuru(payloadObj.payload);
+          else if (action === 'deleteGuru') runner.deleteGuru(payloadObj.id);
+        } else {
+          if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes('PASTE_URL')) {
+            return reject(new Error('URL Web App Google Apps Script belum diisi di Index.html!'));
+          }
+          fetch(GAS_WEBAPP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action, ...payloadObj })
+          })
+          .then(res => res.json())
+          .then(data => {
+            if (data && data.error) reject(new Error(data.error));
+            else resolve(data);
+          })
+          .catch(reject);
+        }
+      });
+    }
+
+    function getThumbUrl(url, width = 400) {
+      if (!url) return '';
+      if (url.includes('lh3.googleusercontent.com/d/') && !url.includes('=')) {
+        return url + '=w' + width;
+      }
+      return url;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('brt-tanggal').valueAsDate = new Date();
+      if (isLoggedIn) document.getElementById('nav-admin-btn').classList.remove('hidden');
+
+      const localCached = localStorage.getItem(LOCAL_CACHE_KEY);
+      if (localCached && !initialInjected) {
+        try {
+          appData = JSON.parse(localCached);
+          renderAll();
+        } catch (e) {}
+      }
+
+      if (initialInjected && (initialInjected.sambutan || (initialInjected.guru && initialInjected.guru.length > 0))) {
+        saveLocalCache(initialInjected);
+        renderAll();
+      } else {
+        callBackend('getData')
+          .then(freshData => {
+            appData = freshData;
+            saveLocalCache(freshData);
+            renderAll();
+          })
+          .catch(err => {
+            if (!localCached) console.warn(err.message);
+          });
+      }
+    });
+
+    function saveLocalCache(data) {
+      try {
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function showLoader(text = 'Memproses...') {
+      document.getElementById('loader-text').innerText = text;
+      document.getElementById('loader').classList.remove('hidden');
+    }
+    function hideLoader() {
+      document.getElementById('loader').classList.add('hidden');
+    }
+    function handleServerError(err) {
+      hideLoader();
+      alert('Terjadi kendala: ' + (err.message || err));
+    }
+
+    function renderAll() {
+      renderSambutan();
+      renderPublicGuru();
+      renderPublicBerita();
+      renderAdminTables();
+      syncGuruPreview();
+    }
+
+    // ========== RENDER Sambutan Kepala Sekolah ==========
+    function renderSambutan() {
+      const s = appData.sambutan || {};
+      const fotoDefault = 'https://placehold.co/200x200/e0f2fe/0369a1?text=Kepsek';
+      const fotoAdminDefault = 'https://placehold.co/400x400/e0f2fe/0369a1?text=Foto+Kepsek';
+      
+      document.getElementById('pub-kepsek-foto').src = getThumbUrl(s.foto, 240) || fotoDefault;
+      document.getElementById('pub-kepsek-nama').innerText = s.nama || 'Asih Meiyanti, M.Pd.';
+      document.getElementById('pub-kepsek-jabatan').innerText = s.jabatan || 'Kepala SD Negeri Srengseng 01';
+      document.getElementById('pub-kepsek-judul').innerText = s.judul || 'Membangun Generasi Cerdas, Berkarakter, dan Bahagia Belajar';
+      document.getElementById('pub-kepsek-preview').innerText = s.isi || '';
+
+      document.getElementById('kepsek-nama').value = s.nama || '';
+      document.getElementById('kepsek-jabatan').value = s.jabatan || '';
+      document.getElementById('kepsek-judul').value = s.judul || '';
+      document.getElementById('kepsek-isi').value = s.isi || '';
+      document.getElementById('kepsek-existing-foto').value = s.foto || '';
+      document.getElementById('admin-kepsek-preview').src = getThumbUrl(s.foto, 400) || fotoAdminDefault;
+      document.getElementById('admin-kepsek-preview-nama').innerText = s.nama || 'Kepala Sekolah';
+      document.getElementById('admin-kepsek-preview-jabatan').innerText = s.jabatan || 'Kepala Sekolah';
+    }
+
+    function openFullpageSambutan() {
+      const s = appData.sambutan || {};
+      document.getElementById('full-sambutan-foto').src = getThumbUrl(s.foto, 600) || 'https://placehold.co/400x400/e0f2fe/0369a1?text=Kepsek';
+      document.getElementById('full-sambutan-nama').innerText = s.nama || 'Kepala Sekolah';
+      document.getElementById('full-sambutan-jabatan').innerText = s.jabatan || 'Kepala Sekolah';
+      document.getElementById('full-sambutan-judul').innerText = s.judul || 'Sambutan Kepala Sekolah';
+      document.getElementById('full-sambutan-isi').innerText = s.isi || '';
+      switchView('sambutan');
+    }
+
+    // ========== RENDER TAMPILAN PUBLIK ==========
+    function getBadgeColor(kat) {
+      if (kat === 'Prestasi') return 'bg-amber-300 text-slate-950';
+      if (kat === 'Pengumuman') return 'bg-rose-200 text-rose-950';
+      return 'bg-sky-200 text-sky-950';
+    }
+
+    function getBadgeEmoji(kat) {
+      if (kat === 'Prestasi') return '🏆';
+      if (kat === 'Pengumuman') return '📢';
+      return '🎈';
+    }
+
+    function renderPublicGuru() {
+      const container = document.getElementById('grid-guru');
+      const list = appData.guru || [];
+      if (list.length === 0) {
+        container.innerHTML = `<div class="col-span-full bg-slate-50 rounded-3xl border-2 border-sky-300 p-8 text-center text-slate-500 font-bold text-xs">Belum ada data guru & tenaga kependidikan.</div>`;
+        return;
+      }
+      const cardAccents = [
+        'border-sky-300 hover:border-sky-500',
+        'border-amber-300 hover:border-amber-500',
+        'border-emerald-300 hover:border-emerald-500',
+        'border-rose-300 hover:border-rose-500'
+      ];
+      container.innerHTML = list.map((g, idx) => {
+        const accent = cardAccents[idx % cardAccents.length];
+        return `
+        <div onclick="openFullpageGuru('${g.id}')" class="bg-slate-50 hover:bg-white border-2 ${accent} rounded-3xl p-3.5 flex items-center gap-3 shadow-xs hover:shadow-md hover:-translate-y-0.5 cursor-pointer transition group min-w-0">
+          <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-amber-400 shrink-0 bg-white">
+            <img loading="lazy" decoding="async" src="${getThumbUrl(g.foto, 160) || 'https://placehold.co/150x150/e0f2fe/0369a1?text=Foto'}" alt="${g.nama}" class="w-full h-full ${g.foto ? 'face-focus face-focus-hover' : 'object-cover'} transition duration-200">
+          </div>
+          <div class="min-w-0 flex-1">
+            <h4 class="font-bold text-slate-900 text-xs sm:text-sm truncate group-hover:text-sky-800 transition">${g.nama}</h4>
+            <p class="text-[11px] text-slate-600 font-bold truncate mt-0.5">${g.jabatan}</p>
+          </div>
+          <i class="fa-solid fa-star text-xs text-amber-500 group-hover:scale-125 transition shrink-0"></i>
+        </div>
+      `}).join('');
+    }
+
+    function openFullpageGuru(id) {
+      const g = appData.guru.find(x => String(x.id) === String(id));
+      if (!g) return;
+      document.getElementById('full-guru-foto').src = getThumbUrl(g.foto, 700) || 'https://placehold.co/600x800/e0f2fe/0369a1?text=Foto';
+      document.getElementById('full-guru-kategori').innerText = g.kategori || 'Guru & Tendik';
+      document.getElementById('full-guru-nama').innerText = g.nama || '';
+      document.getElementById('full-guru-jabatan').innerText = g.jabatan || '';
+      document.getElementById('full-guru-urutan').innerText = g.urutan || '-';
+      document.getElementById('full-guru-pendidikan').innerText = g.pendidikan || '-';
+      document.getElementById('full-guru-hobi').innerText = g.hobi || '-';
+      document.getElementById('full-guru-motto').innerText = g.motto || '-';
+      document.getElementById('full-guru-pesan').innerText = g.pesan || '-';
+      switchView('guru-detail');
+    }
+
+    function renderPublicBerita() {
+      const container = document.getElementById('grid-berita');
+      const list = appData.berita || [];
+      if (list.length === 0) {
+        container.innerHTML = `<div class="col-span-3 bg-slate-50 rounded-3xl border-2 border-amber-300 p-8 text-center text-slate-500 font-bold text-sm">Belum ada artikel yang diterbitkan.</div>`;
+        return;
+      }
+      const borderColors = ['border-sky-300', 'border-amber-400', 'border-emerald-300'];
+      container.innerHTML = list.map((b, idx) => `
+        <article class="bg-slate-50 hover:bg-white rounded-3xl border-2 ${borderColors[idx % borderColors.length]} overflow-hidden playful-card flex flex-col">
+          <div class="p-5 flex-grow flex flex-col">
+            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-600 font-bold mb-2.5">
+              <span class="${getBadgeColor(b.kategori)} font-extrabold text-[11px] px-3 py-0.5 rounded-full flex items-center gap-1">${getBadgeEmoji(b.kategori)} ${b.kategori}</span>
+              <span class="flex items-center gap-1"><i class="fa-regular fa-calendar text-sky-700"></i> ${b.tanggal}</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-2 leading-snug line-clamp-2">${b.judul}</h3>
+            <p class="text-xs text-slate-600 font-semibold line-clamp-2 mb-4 flex-grow leading-relaxed">${b.isi}</p>
+            <button onclick="openFullpageBaca('${b.id}')" class="text-sky-800 hover:text-sky-950 font-extrabold text-xs inline-flex items-center gap-1.5 mt-auto group">
+              📖 Baca Selengkapnya <i class="fa-solid fa-circle-arrow-right group-hover:translate-x-1 transition"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openFullpageBaca(id) {
+      const item = appData.berita.find(b => b.id === id);
+      if (!item) return;
+      document.getElementById('full-baca-kat').innerText = item.kategori;
+      document.getElementById('full-baca-tgl').innerText = item.tanggal;
+      document.getElementById('full-baca-judul').innerText = item.judul;
+      document.getElementById('full-baca-isi').innerText = item.isi;
+      switchView('berita-detail');
+    }
+
+    // ========== AUTH & NAVIGASI VIEW ==========
+    function openAdminPanel() {
+      if (isLoggedIn) {
+        switchView('admin');
+      } else {
+        document.getElementById('modal-login').classList.remove('hidden');
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('login-user').value;
+      const p = document.getElementById('login-pass').value;
+      showLoader('Memverifikasi akun operator...');
+      callBackend('login', { username: u, password: p })
+        .then(res => {
+          hideLoader();
+          if (res && res.success) {
+            isLoggedIn = true;
+            localStorage.setItem('school_admin_logged', 'true');
+            document.getElementById('modal-login').classList.add('hidden');
+            document.getElementById('nav-admin-btn').classList.remove('hidden');
+            switchView('admin');
+          } else {
+            alert((res && res.message) || 'Username atau Password salah!');
+          }
+        })
+        .catch(handleServerError);
+    }
+
+    function logoutAdmin() {
+      isLoggedIn = false;
+      localStorage.removeItem('school_admin_logged');
+      document.getElementById('nav-admin-btn').classList.add('hidden');
+      switchView('public');
+    }
+
+    function switchView(view) {
+      document.getElementById('public-view').classList.toggle('hidden', view !== 'public');
+      document.getElementById('guru-detail-view').classList.toggle('hidden', view !== 'guru-detail');
+      document.getElementById('sambutan-view').classList.toggle('hidden', view !== 'sambutan');
+      document.getElementById('berita-detail-view').classList.toggle('hidden', view !== 'berita-detail');
+      document.getElementById('admin-view').classList.toggle('hidden', view !== 'admin');
+      window.scrollTo(0, 0);
+    }
+
+    function switchAdminTab(tab) {
+      ['sambutan', 'guru', 'berita'].forEach(t => {
+        document.getElementById('admin-tab-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-btn-' + t).className = (t === tab)
+          ? 'bg-sky-700 text-white px-5 py-2.5 rounded-2xl text-sm font-extrabold shadow-xs transition'
+          : 'bg-slate-50 text-slate-700 border-2 border-slate-300 hover:bg-white px-5 py-2.5 rounded-2xl text-sm font-extrabold transition';
+      });
+    }
+
+    // ========== KOMPRESI GAMBAR OTOMATIS ==========
+    function compressImage(file, maxWidth = 900, quality = 0.75) {
+      return new Promise((resolve) => {
+        if (!file) return resolve(null);
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = event => {
+          const img = new Image();
+          img.src = event.target.result;
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width, h = img.height;
+            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+        };
+      });
+    }
+
+    // ========== SIMPAN Sambutan Kepala Sekolah DI ADMIN ==========
+    async function handleSaveSambutan(e) {
+      e.preventDefault();
+      showLoader('Menyimpan sambutan & foto kepala sekolah...');
+      const fileInput = document.getElementById('kepsek-file').files[0];
+      const compressedBase64 = await compressImage(fileInput, 600, 0.85);
+
+      const payload = {
+        nama: document.getElementById('kepsek-nama').value,
+        jabatan: document.getElementById('kepsek-jabatan').value,
+        judul: document.getElementById('kepsek-judul').value,
+        isi: document.getElementById('kepsek-isi').value,
+        existingFoto: document.getElementById('kepsek-existing-foto').value,
+        newFotoBase64: compressedBase64
+      };
+
+      callBackend('saveSambutan', { payload })
+        .then(res => {
+          appData = res;
+          saveLocalCache(res);
+          renderAll();
+          document.getElementById('kepsek-file').value = '';
+          hideLoader();
+          alert('Sambutan & Foto Kepala Sekolah berhasil diperbarui!');
+        })
+        .catch(handleServerError);
+    }
+
+    // ========== TEMPLATE PREVIEW GURU DI ADMIN ==========
+    function syncGuruPreview(tempFotoUrl = null) {
+      const nama = document.getElementById('gru-nama').value.trim();
+      const jabatan = document.getElementById('gru-jabatan').value.trim();
+      const kategori = document.getElementById('gru-kategori').value;
+      const urutan = document.getElementById('gru-urutan').value || '10';
+      const pendidikan = document.getElementById('gru-pendidikan').value.trim();
+      const hobi = document.getElementById('gru-hobi').value.trim();
+      const motto = document.getElementById('gru-motto').value.trim();
+      const pesan = document.getElementById('gru-pesan').value.trim();
+      const existingFoto = document.getElementById('gru-existing-foto').value;
+      const defaultFoto = 'https://placehold.co/150x180/e0f2fe/0369a1?text=Foto';
+
+      document.getElementById('preview-guru-nama').innerText = nama || 'Nama Guru / Tendik';
+      document.getElementById('preview-guru-jabatan').innerText = jabatan || 'Jabatan / Tugas Mengajar';
+      document.getElementById('preview-guru-kategori').innerText = kategori || 'Guru';
+      document.getElementById('preview-guru-urutan').innerText = urutan;
+      document.getElementById('preview-guru-pendidikan').innerText = pendidikan || '-';
+      document.getElementById('preview-guru-hobi').innerText = hobi || '-';
+      document.getElementById('preview-guru-motto').innerText = motto || '-';
+      document.getElementById('preview-guru-pesan').innerText = pesan || '-';
+      document.getElementById('preview-guru-foto').src = tempFotoUrl || (getThumbUrl(existingFoto, 300) || defaultFoto);
+    }
+
+    function handleGuruFileChange(e) {
+      const file = e.target.files[0];
+      if (!file) {
+        syncGuruPreview();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        syncGuruPreview(ev.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ========== CRUD BERITA & GURU DI ADMIN ==========
+    function renderAdminTables() {
+      document.getElementById('admin-table-guru').innerHTML = appData.guru.map(g => `
+        <tr class="hover:bg-white">
+          <td class="py-3 pr-2 font-bold text-slate-500">${g.urutan}</td>
+          <td class="py-3 pr-2"><img loading="lazy" src="${getThumbUrl(g.foto, 100) || 'https://placehold.co/80x80?text=Foto'}" class="w-10 h-12 object-contain bg-white rounded-lg border border-slate-300"></td>
+          <td class="py-3 pr-2">
+            <div class="font-bold text-slate-900">${g.nama}</div>
+            <div class="text-xs text-slate-600">${g.jabatan} (${g.kategori})</div>
+          </td>
+          <td class="py-3 text-right whitespace-nowrap">
+            <button onclick="editGuru('${g.id}')" class="text-amber-700 hover:bg-amber-100 p-2 rounded-xl" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+            <button onclick="hapusGuru('${g.id}')" class="text-rose-700 hover:bg-rose-100 p-2 rounded-xl" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('admin-table-berita').innerHTML = appData.berita.map(b => `
+        <tr class="hover:bg-white">
+          <td class="py-3 pr-2">
+            <div class="font-bold text-slate-900 line-clamp-1">${b.judul}</div>
+            <div class="text-xs text-slate-500">${b.tanggal}</div>
+          </td>
+          <td class="py-3 pr-2"><span class="${getBadgeColor(b.kategori)} text-xs font-extrabold px-2.5 py-0.5 rounded-full">${b.kategori}</span></td>
+          <td class="py-3 text-right whitespace-nowrap">
+            <button onclick="editBerita('${b.id}')" class="text-amber-700 hover:bg-amber-100 p-2 rounded-xl" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+            <button onclick="hapusBerita('${b.id}')" class="text-rose-700 hover:bg-rose-100 p-2 rounded-xl" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function handleSaveBerita(e) {
+      e.preventDefault();
+      showLoader('Menyimpan artikel...');
+      const fileInput = document.getElementById('brt-file').files[0];
+      const compressedBase64 = await compressImage(fileInput, 900, 0.75);
+
+      const payload = {
+        id: document.getElementById('brt-id').value,
+        judul: document.getElementById('brt-judul').value,
+        kategori: document.getElementById('brt-kategori').value,
+        tanggal: document.getElementById('brt-tanggal').value,
+        isi: document.getElementById('brt-isi').value,
+        existingFoto: document.getElementById('brt-existing-foto').value,
+        newFotoBase64: compressedBase64
+      };
+
+      callBackend('saveBerita', { payload })
+        .then(res => {
+          appData = res;
+          saveLocalCache(res);
+          renderAll();
+          resetFormBerita();
+          hideLoader();
+        })
+        .catch(handleServerError);
+    }
+
+    function editBerita(id) {
+      const b = appData.berita.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('form-berita-title').innerText = 'Edit Artikel';
+      document.getElementById('brt-id').value = b.id;
+      document.getElementById('brt-judul').value = b.judul;
+      document.getElementById('brt-kategori').value = b.kategori;
+      document.getElementById('brt-tanggal').value = b.tanggal;
+      document.getElementById('brt-isi').value = b.isi;
+      document.getElementById('brt-existing-foto').value = b.foto;
+    }
+
+    function resetFormBerita() {
+      document.getElementById('form-berita-title').innerText = 'Tulis Artikel Baru';
+      document.getElementById('brt-id').value = '';
+      document.getElementById('brt-judul').value = '';
+      document.getElementById('brt-isi').value = '';
+      document.getElementById('brt-file').value = '';
+      document.getElementById('brt-existing-foto').value = '';
+      document.getElementById('brt-tanggal').valueAsDate = new Date();
+    }
+
+    function hapusBerita(id) {
+      if (!confirm('Yakin ingin menghapus artikel ini?')) return;
+      showLoader('Menghapus artikel...');
+      callBackend('deleteBerita', { id })
+        .then(res => {
+          appData = res;
+          saveLocalCache(res);
+          renderAll();
+          hideLoader();
+        })
+        .catch(handleServerError);
+    }
+
+    async function handleSaveGuru(e) {
+      e.preventDefault();
+      showLoader('Menyimpan data guru & mengunggah foto...');
+      const fileInput = document.getElementById('gru-file').files[0];
+      const compressedBase64 = await compressImage(fileInput, 500, 0.8);
+
+      const payload = {
+        id: document.getElementById('gru-id').value,
+        nama: document.getElementById('gru-nama').value,
+        jabatan: document.getElementById('gru-jabatan').value,
+        kategori: document.getElementById('gru-kategori').value,
+        urutan: document.getElementById('gru-urutan').value,
+        pendidikan: document.getElementById('gru-pendidikan').value,
+        hobi: document.getElementById('gru-hobi').value,
+        motto: document.getElementById('gru-motto').value,
+        pesan: document.getElementById('gru-pesan').value,
+        existingFoto: document.getElementById('gru-existing-foto').value,
+        newFotoBase64: compressedBase64
+      };
+
+      callBackend('saveGuru', { payload })
+        .then(res => {
+          appData = res;
+          saveLocalCache(res);
+          renderAll();
+          resetFormGuru();
+          hideLoader();
+        })
+        .catch(handleServerError);
+    }
+
+    function editGuru(id) {
+      const g = appData.guru.find(x => x.id === id);
+      if (!g) return;
+      document.getElementById('form-guru-title').innerText = 'Edit Data Guru / Tendik';
+      document.getElementById('gru-id').value = g.id;
+      document.getElementById('gru-nama').value = g.nama;
+      document.getElementById('gru-jabatan').value = g.jabatan;
+      document.getElementById('gru-kategori').value = g.kategori;
+      document.getElementById('gru-urutan').value = g.urutan;
+      document.getElementById('gru-pendidikan').value = g.pendidikan || '';
+      document.getElementById('gru-hobi').value = g.hobi || '';
+      document.getElementById('gru-motto').value = g.motto || '';
+      document.getElementById('gru-pesan').value = g.pesan || '';
+      document.getElementById('gru-file').value = '';
+      document.getElementById('gru-existing-foto').value = g.foto;
+      syncGuruPreview();
+    }
+
+    function resetFormGuru() {
+      document.getElementById('form-guru-title').innerText = 'Tambah Guru / Tendik';
+      document.getElementById('gru-id').value = '';
+      document.getElementById('gru-nama').value = '';
+      document.getElementById('gru-jabatan').value = '';
+      document.getElementById('gru-urutan').value = '10';
+      document.getElementById('gru-pendidikan').value = '';
+      document.getElementById('gru-hobi').value = '';
+      document.getElementById('gru-motto').value = '';
+      document.getElementById('gru-pesan').value = '';
+      document.getElementById('gru-file').value = '';
+      document.getElementById('gru-existing-foto').value = '';
+      syncGuruPreview();
+    }
+
+    function hapusGuru(id) {
+      if (!confirm('Yakin ingin menghapus data guru/tendik ini?')) return;
+      showLoader('Menghapus data...');
+      callBackend('deleteGuru', { id })
+        .then(res => {
+          appData = res;
+          saveLocalCache(res);
+          renderAll();
+          hideLoader();
+        })
+        .catch(handleServerError);
+    }
+  </script>
 </body>
 </html>
