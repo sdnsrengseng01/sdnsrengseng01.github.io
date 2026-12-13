@@ -595,21 +595,24 @@
     </article>
   </section>
 
-  <!-- ==================== HALAMAN FULLPAGE BACA BERITA + SIDEBAR ARSIP ==================== -->
-  <section id="berita-detail-view" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+  <!-- ==================== HALAMAN FULLPAGE BACA BERITA (GAMBAR DI SAMPING) + SIDEBAR ARSIP ==================== -->
+  <section id="berita-detail-view" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
     <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-sky-900 hover:text-sky-950 bg-slate-50 border-2 border-sky-300 px-4 py-2 rounded-full shadow-2xs mb-6 transition">
       <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
     </button>
 
     <div class="grid lg:grid-cols-12 gap-6 items-start">
-      <!-- Konten Artikel Utama -->
-      <article class="lg:col-span-8 bg-slate-50 rounded-[2rem] overflow-hidden border-4 border-amber-400 playful-card p-5 sm:p-8">
-        <div id="full-baca-layout" class="space-y-5">
-          <div id="full-baca-foto-wrap" class="hidden bg-white rounded-3xl border-2 border-amber-300 overflow-hidden shadow-xs p-2">
-            <img id="full-baca-foto" src="" alt="Foto Dokumentasi Berita" class="w-full h-auto max-h-[480px] object-contain rounded-2xl mx-auto block">
+      <!-- Konten Artikel Utama: Gambar di Kiri, Teks Berita di Kanan -->
+      <article class="lg:col-span-9 bg-slate-50 rounded-[2rem] overflow-hidden border-4 border-amber-400 playful-card p-5 sm:p-7">
+        <div id="full-baca-layout" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          
+          <!-- Kolom Gambar Utuh di Samping Kiri -->
+          <div id="full-baca-foto-wrap" class="hidden md:col-span-5 bg-white rounded-3xl border-2 border-amber-300 overflow-hidden shadow-xs p-2">
+            <img id="full-baca-foto" src="" alt="Foto Dokumentasi Berita" class="w-full h-auto block object-contain rounded-2xl">
           </div>
 
-          <div id="full-baca-text-wrap" class="flex flex-col">
+          <!-- Kolom Teks Berita di Samping Kanan -->
+          <div id="full-baca-text-wrap" class="md:col-span-7 flex flex-col">
             <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-600 mb-3">
               <span id="full-baca-kat" class="bg-amber-300 text-slate-950 font-extrabold px-3.5 py-1 rounded-full"></span>
               <span class="flex items-center gap-1.5 font-bold"><i class="fa-regular fa-calendar text-sky-700"></i> <span id="full-baca-tgl"></span></span>
@@ -623,13 +626,14 @@
               </button>
             </div>
           </div>
+
         </div>
       </article>
 
       <!-- Sidebar Arsip Berita di Halaman Baca -->
-      <aside class="lg:col-span-4 bg-slate-50 rounded-3xl border-4 border-sky-300/90 p-5 sm:p-6 playful-card lg:sticky lg:top-24">
+      <aside class="lg:col-span-3 bg-slate-50 rounded-3xl border-4 border-sky-300/90 p-5 playful-card lg:sticky lg:top-24">
         <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-dashed border-slate-300">
-          <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+          <h3 class="font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
             <span>📰</span> Artikel Terbaru
           </h3>
           <span class="text-[11px] font-extrabold bg-sky-100 text-sky-900 border border-sky-300 px-2.5 py-0.5 rounded-full">
@@ -1365,6 +1369,7 @@
 
       const fotoWrap = document.getElementById('full-baca-foto-wrap');
       const fotoEl = document.getElementById('full-baca-foto');
+      const textWrap = document.getElementById('full-baca-text-wrap');
       const detailArsipContainer = document.getElementById('detail-arsip-berita-list');
 
       if (detailArsipContainer) {
@@ -1374,9 +1379,11 @@
       if (item.foto) {
         fotoEl.src = getThumbUrl(item.foto, 1000);
         fotoWrap.classList.remove('hidden');
+        textWrap.className = 'md:col-span-7 flex flex-col';
       } else {
         fotoEl.src = '';
         fotoWrap.classList.add('hidden');
+        textWrap.className = 'md:col-span-12 flex flex-col';
       }
 
       document.getElementById('full-baca-kat').innerText = item.kategori;
