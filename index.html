@@ -204,10 +204,10 @@
           </div>
         </div>
 
-        <!-- Ilustrasi SVG Kartun Anak-Anak SD Ceria (Lebih Ramping) -->
+        <!-- Ilustrasi SVG Kartun Anak-Anak SD Ceria -->
         <div class="lg:col-span-5 flex justify-center">
           <div class="relative w-full max-w-[265px] sm:max-w-[290px] bg-slate-900/20 backdrop-blur-xs border-2 border-white/25 rounded-3xl p-3 shadow-md animate-float">
-            <svg viewBox="0 0 420 245" class="w-full h-auto max-h-[155px] sm:max-h-[168px] mx-auto block drop-shadow-sm" xmlns="http://www.w3.org/200/svg" role="img" aria-label="Ilustrasi Anak-Anak Sekolah Dasar Ceria">
+            <svg viewBox="0 0 420 245" class="w-full h-auto max-h-[155px] sm:max-h-[168px] mx-auto block drop-shadow-sm" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Anak-Anak Sekolah Dasar Ceria">
               <path d="M 60 205 A 150 150 0 0 1 360 205" fill="none" stroke="#F87171" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
               <path d="M 74 205 A 136 136 0 0 1 346 205" fill="none" stroke="#FBBF24" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
               <path d="M 88 205 A 122 122 0 0 1 332 205" fill="none" stroke="#34D399" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
@@ -294,11 +294,11 @@
       </div>
     </section>
 
-    <!-- 1. SECTION SAMBUTAN KEPSEK (KIRI) & VISI MISI (KANAN) — LEBAR FULL (max-w-6xl), TINGGI PENDEK & SEIMBANG -->
+    <!-- 1. SECTION SAMBUTAN KEPSEK (KIRI) & VISI MISI (KANAN) -->
     <section id="profil-ringkas" class="max-w-6xl mx-auto px-4 sm:px-6 mt-3 relative z-20">
       <div class="bg-slate-50 rounded-[1.75rem] p-4 sm:p-5 border-4 border-sky-300/80 playful-card grid lg:grid-cols-12 gap-4 items-stretch">
         
-        <!-- KIRI: Sambutan Kepala Sekolah (Compact Tinggi) -->
+        <!-- KIRI: Sambutan Kepala Sekolah -->
         <div class="lg:col-span-5 flex">
           <div onclick="openFullpageSambutan()" class="w-full bg-gradient-to-br from-emerald-100/80 to-teal-100/80 hover:from-emerald-100 hover:to-teal-100 border-2 border-emerald-400/80 rounded-2xl p-4 cursor-pointer transition group relative overflow-hidden flex flex-col justify-between">
             <span class="absolute -right-2 -bottom-2 text-4xl opacity-20 pointer-events-none select-none">🌻</span>
@@ -332,7 +332,7 @@
           </div>
         </div>
 
-        <!-- KANAN: Visi & Misi (Compact Tinggi) -->
+        <!-- KANAN: Visi & Misi -->
         <div class="lg:col-span-7 flex flex-col justify-between space-y-3">
           <div class="bg-gradient-to-r from-amber-200/80 via-amber-100/90 to-orange-200/80 border-2 border-amber-400/80 rounded-2xl px-4 py-3 relative overflow-hidden">
             <span class="absolute right-3 top-1.5 text-2xl opacity-80 pointer-events-none select-none">🌈</span>
@@ -516,31 +516,44 @@
     </div>
   </section>
 
-  <!-- ==================== HALAMAN FULLPAGE Sambutan Kepala Sekolah ==================== -->
-  <section id="sambutan-view" class="hidden flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+  <!-- ==================== HALAMAN FULLPAGE SAMBUTAN KEPALA SEKOLAH (FOTO FULL DI SAMPING) ==================== -->
+  <section id="sambutan-view" class="hidden flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
     <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-sky-900 hover:text-sky-950 bg-slate-50 border-2 border-sky-300 px-4 py-2 rounded-full shadow-2xs mb-6 transition">
       <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
     </button>
 
-    <article class="bg-slate-50 rounded-[2rem] overflow-hidden border-4 border-sky-300 playful-card">
-      <div class="hero-pattern text-white p-6 sm:p-10 flex flex-col sm:flex-row items-center sm:items-center gap-5 text-center sm:text-left">
-        <img id="full-sambutan-foto" src="" alt="Kepala Sekolah" class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-cover object-top border-4 border-amber-300 bg-sky-950 shrink-0 shadow-md">
-        <div>
-          <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-amber-300 text-slate-950 px-3.5 py-1 rounded-full mb-2">🌟 Sambutan Resmi Kepala Sekolah</span>
-          <h3 id="full-sambutan-nama" class="font-bold text-xl sm:text-2xl leading-tight"></h3>
-          <p id="full-sambutan-jabatan" class="text-xs sm:text-sm text-sky-100 font-bold mt-1"></p>
+    <article class="bg-slate-50 rounded-[2rem] overflow-hidden border-4 border-sky-300 playful-card p-5 sm:p-8 lg:p-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
+        
+        <!-- KOLOM KIRI: Foto Full Kepala Sekolah + Identitas -->
+        <div class="md:col-span-4 bg-gradient-to-b from-sky-900 to-sky-800 text-white rounded-3xl p-4 sm:p-5 border-2 border-amber-400 shadow-sm text-center">
+          <div class="w-full max-w-[240px] md:max-w-full mx-auto rounded-2xl overflow-hidden border-4 border-amber-300 bg-white shadow-md">
+            <img id="full-sambutan-foto" src="" alt="Kepala Sekolah" class="w-full h-auto block object-contain">
+          </div>
+          <div class="mt-4">
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-amber-300 text-slate-950 px-3 py-1 rounded-full mb-2">
+              🌟 Kepala Sekolah
+            </span>
+            <h3 id="full-sambutan-nama" class="font-bold text-lg sm:text-xl leading-snug"></h3>
+            <p id="full-sambutan-jabatan" class="text-xs text-sky-100 font-bold mt-1"></p>
+          </div>
         </div>
-      </div>
 
-      <div class="p-6 sm:p-10">
-        <h2 id="full-sambutan-judul" class="text-xl sm:text-3xl font-bold text-slate-900 mb-6 leading-snug"></h2>
-        <div id="full-sambutan-isi" class="text-sm sm:text-base text-slate-700 font-semibold leading-relaxed whitespace-pre-line"></div>
+        <!-- KOLOM KANAN: Isi Sambutan Lengkap -->
+        <div class="md:col-span-8 flex flex-col">
+          <span class="inline-flex items-center gap-1.5 self-start bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3">
+            <span>💬</span> Sambutan Resmi Kepala Sekolah
+          </span>
+          <h2 id="full-sambutan-judul" class="text-xl sm:text-3xl font-bold text-slate-900 mb-5 leading-snug"></h2>
+          <div id="full-sambutan-isi" class="text-sm sm:text-base text-slate-700 font-semibold leading-relaxed whitespace-pre-line"></div>
 
-        <div class="mt-8 pt-6 border-t-2 border-dashed border-slate-300 flex justify-between items-center">
-          <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white bg-sky-700 hover:bg-sky-800 px-5 py-2.5 rounded-full shadow-xs transition">
-            <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
-          </button>
+          <div class="mt-8 pt-6 border-t-2 border-dashed border-slate-300 flex justify-between items-center">
+            <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white bg-sky-700 hover:bg-sky-800 px-5 py-2.5 rounded-full shadow-xs transition">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
         </div>
+
       </div>
     </article>
   </section>
@@ -646,8 +659,8 @@
 
       <div class="lg:col-span-5 bg-slate-50 p-6 sm:p-8 rounded-3xl border-2 border-slate-300 shadow-xs h-fit text-center">
         <span class="inline-block bg-amber-300 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full mb-4">Foto Terpasang Saat Ini</span>
-        <div class="w-48 h-48 mx-auto rounded-3xl overflow-hidden border-4 border-sky-200 shadow-md bg-white">
-          <img id="admin-kepsek-preview" src="https://placehold.co/400x400/e0f2fe/0369a1?text=Foto+Kepsek" class="w-full h-full object-cover object-top">
+        <div class="w-48 mx-auto rounded-3xl overflow-hidden border-4 border-sky-200 shadow-md bg-white">
+          <img id="admin-kepsek-preview" src="https://placehold.co/400x400/e0f2fe/0369a1?text=Foto+Kepsek" class="w-full h-auto block object-contain">
         </div>
         <h4 id="admin-kepsek-preview-nama" class="font-bold text-slate-900 text-base mt-4">Nama Kepala Sekolah</h4>
         <p id="admin-kepsek-preview-jabatan" class="text-xs text-sky-800 font-bold mt-0.5">Kepala Sekolah</p>
@@ -1147,7 +1160,7 @@
 
     function openFullpageSambutan() {
       const s = appData.sambutan || {};
-      document.getElementById('full-sambutan-foto').src = getThumbUrl(s.foto, 600) || 'https://placehold.co/400x400/e0f2fe/0369a1?text=Kepsek';
+      document.getElementById('full-sambutan-foto').src = getThumbUrl(s.foto, 700) || 'https://placehold.co/600x800/e0f2fe/0369a1?text=Kepsek';
       document.getElementById('full-sambutan-nama').innerText = s.nama || 'Kepala Sekolah';
       document.getElementById('full-sambutan-jabatan').innerText = s.jabatan || 'Kepala Sekolah';
       document.getElementById('full-sambutan-judul').innerText = s.judul || 'Sambutan Kepala Sekolah';
