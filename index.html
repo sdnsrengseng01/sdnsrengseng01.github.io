@@ -50,11 +50,11 @@
     /* Animasi Melayang Lucu */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(2deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
     }
     @keyframes bounceGentle {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
+      50% { transform: translateY(-4px); }
     }
     .animate-float { animation: floatSlow 4s ease-in-out infinite; }
     .animate-float-delay { animation: floatSlow 4.5s ease-in-out 1.5s infinite; }
@@ -87,15 +87,15 @@
 
   <!-- NAVBAR CERIA ADEM -->
   <nav class="bg-slate-50/95 backdrop-blur-md border-b-4 border-amber-400 sticky top-0 z-40 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
-      <a href="#beranda" onclick="event.preventDefault(); switchView('public');" class="flex items-center gap-3.5 group">
-        <div class="w-12 h-12 bg-white border-2 border-amber-400 text-sky-700 rounded-2xl flex items-center justify-center font-bold text-xl shadow-xs group-hover:rotate-6 transition overflow-hidden p-1">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex justify-between items-center">
+      <a href="#beranda" onclick="event.preventDefault(); switchView('public');" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 bg-white border-2 border-amber-400 text-sky-700 rounded-2xl flex items-center justify-center font-bold text-xl shadow-xs group-hover:rotate-6 transition overflow-hidden p-1">
           <img src="https://lh3.googleusercontent.com/d/168--OeOvUvoMR0TcRj9AXGS1ngDfSrmK" alt="Logo SD Negeri Srengseng 01" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
           <i class="fa-solid fa-graduation-cap hidden"></i>
         </div>
         <div>
           <h1 class="font-bold text-lg sm:text-xl text-sky-950 tracking-tight leading-none">SD NEGERI SRENGSENG 01</h1>
-          <p class="text-xs text-amber-700 font-extrabold mt-1 flex items-center gap-1">
+          <p class="text-xs text-amber-700 font-extrabold mt-0.5 flex items-center gap-1">
             <span>🌟</span> Ramah Anak, Cerdas & Ceria!
           </p>
         </div>
@@ -164,64 +164,64 @@
   <!-- ==================== TAMPILAN PUBLIK (BERANDA) ==================== -->
   <main id="public-view" class="flex-grow">
     
-    <!-- HERO SECTION CERIA DENGAN ILUSTRASI ANAK SD -->
-    <section id="beranda" class="hero-pattern text-white relative overflow-hidden pt-10 pb-16 sm:pt-12 sm:pb-20 px-4 sm:px-6">
+    <!-- HERO SECTION RAMPING DENGAN ILUSTRASI ANAK SD -->
+    <section id="beranda" class="hero-pattern text-white relative overflow-hidden pt-6 pb-11 sm:pt-7 sm:pb-12 px-4 sm:px-6">
       <div class="hero-dots absolute inset-0 pointer-events-none"></div>
       
       <!-- Dekorasi Awan & Matahari Lucu -->
-      <div class="absolute top-4 right-8 text-5xl sm:text-6xl opacity-85 animate-float pointer-events-none select-none">☀️</div>
-      <div class="absolute top-12 left-6 text-4xl opacity-25 animate-float-delay pointer-events-none select-none">☁️</div>
-      <div class="absolute bottom-14 right-1/3 text-3xl opacity-25 animate-float pointer-events-none select-none">☁️</div>
+      <div class="absolute top-3 right-6 text-4xl sm:text-5xl opacity-85 animate-float pointer-events-none select-none">☀️</div>
+      <div class="absolute top-8 left-5 text-3xl opacity-25 animate-float-delay pointer-events-none select-none">☁️</div>
+      <div class="absolute bottom-10 right-1/3 text-2xl opacity-25 animate-float pointer-events-none select-none">☁️</div>
 
-      <div class="max-w-6xl mx-auto relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="max-w-6xl mx-auto relative z-10 grid lg:grid-cols-12 gap-5 lg:gap-6 items-center">
         <!-- Teks Sambutan Utama -->
         <div class="lg:col-span-7 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 bg-amber-300 text-slate-950 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold shadow-sm mb-4">
+          <div class="inline-flex items-center gap-2 bg-amber-300 text-slate-950 px-3.5 py-1 rounded-full text-xs font-extrabold shadow-sm mb-2.5">
             <span class="animate-bounce-gentle">🎈</span>
             Selamat Datang di Portal Resmi SD Negeri Srengseng 01
           </div>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.16] tracking-tight drop-shadow-xs">
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold leading-[1.15] tracking-tight drop-shadow-xs">
             Tumbuh Bersama dalam Lingkungan Belajar yang <span class="text-amber-300">Menyenangkan!</span>
           </h2>
-          <p class="mt-4 text-sky-100 text-sm sm:text-base font-semibold leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          <p class="mt-2.5 text-sky-100 text-xs sm:text-sm font-semibold leading-relaxed max-w-2xl mx-auto lg:mx-0">
             Ruang informasi ceria bagi ayah, bunda, adik-adik siswa hebat, dan masyarakat untuk mengenal kegiatan seru, bapak/ibu guru penyayang, serta prestasi sekolah kita! 🚀📚
           </p>
 
           <!-- Badge Ikon Lucu -->
-          <div class="mt-5 flex flex-wrap justify-center lg:justify-start gap-2.5 text-xs font-extrabold">
-            <span class="bg-slate-900/25 backdrop-blur-xs border border-white/25 px-3.5 py-1.5 rounded-full flex items-center gap-1.5">🎨 Kreatif</span>
-            <span class="bg-slate-900/25 backdrop-blur-xs border border-white/25 px-3.5 py-1.5 rounded-full flex items-center gap-1.5">📖 Gemar Membaca</span>
-            <span class="bg-slate-900/25 backdrop-blur-xs border border-white/25 px-3.5 py-1.5 rounded-full flex items-center gap-1.5">🤝 Berakhlak Mulia</span>
+          <div class="mt-3.5 flex flex-wrap justify-center lg:justify-start gap-2 text-xs font-extrabold">
+            <span class="bg-slate-900/25 backdrop-blur-xs border border-white/25 px-3 py-1 rounded-full flex items-center gap-1">🎨 Kreatif</span>
+            <span class="bg-slate-900/25 backdrop-blur-xs border border-white/25 px-3 py-1 rounded-full flex items-center gap-1">📖 Gemar Membaca</span>
+            <span class="bg-slate-900/25 backdrop-blur-xs border border-white/25 px-3 py-1 rounded-full flex items-center gap-1">🤝 Berakhlak Mulia</span>
           </div>
         </div>
 
-        <!-- Ilustrasi SVG Kartun Anak-Anak SD Ceria -->
+        <!-- Ilustrasi SVG Kartun Anak-Anak SD Ceria (Lebih Ramping) -->
         <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-sm bg-slate-900/20 backdrop-blur-xs border-2 border-white/25 rounded-[2rem] p-4 shadow-lg animate-float">
-            <svg viewBox="0 0 420 260" class="w-full h-auto drop-shadow-md" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Anak-Anak Sekolah Dasar Ceria">
-              <path d="M 60 210 A 150 150 0 0 1 360 210" fill="none" stroke="#F87171" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
-              <path d="M 74 210 A 136 136 0 0 1 346 210" fill="none" stroke="#FBBF24" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
-              <path d="M 88 210 A 122 122 0 0 1 332 210" fill="none" stroke="#34D399" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+          <div class="relative w-full max-w-[265px] sm:max-w-[290px] bg-slate-900/20 backdrop-blur-xs border-2 border-white/25 rounded-3xl p-3 shadow-md animate-float">
+            <svg viewBox="0 0 420 245" class="w-full h-auto max-h-[155px] sm:max-h-[168px] mx-auto block drop-shadow-sm" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Anak-Anak Sekolah Dasar Ceria">
+              <path d="M 60 205 A 150 150 0 0 1 360 205" fill="none" stroke="#F87171" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+              <path d="M 74 205 A 136 136 0 0 1 346 205" fill="none" stroke="#FBBF24" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+              <path d="M 88 205 A 122 122 0 0 1 332 205" fill="none" stroke="#34D399" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
 
               <g fill="#F8FAFC">
-                <circle cx="70" cy="70" r="18"/><circle cx="90" cy="65" r="22"/><circle cx="110" cy="72" r="16"/>
-                <rect x="68" y="70" width="44" height="18" rx="9"/>
-                <circle cx="315" cy="58" r="15"/><circle cx="332" cy="53" r="19"/><circle cx="348" cy="60" r="14"/>
-                <rect x="313" y="58" width="37" height="15" rx="7"/>
+                <circle cx="70" cy="65" r="18"/><circle cx="90" cy="60" r="22"/><circle cx="110" cy="67" r="16"/>
+                <rect x="68" y="65" width="44" height="18" rx="9"/>
+                <circle cx="315" cy="54" r="15"/><circle cx="332" cy="49" r="19"/><circle cx="348" cy="56" r="14"/>
+                <rect x="313" y="54" width="37" height="15" rx="7"/>
               </g>
 
-              <polygon points="210,22 215,34 228,35 218,43 221,56 210,49 199,56 202,43 192,35 205,34" fill="#FDE047"/>
-              <g transform="translate(42, 115) rotate(-25)">
+              <polygon points="210,18 215,30 228,31 218,39 221,52 210,45 199,52 202,39 192,31 205,30" fill="#FDE047"/>
+              <g transform="translate(42, 110) rotate(-25)">
                 <rect x="0" y="0" width="12" height="36" rx="2" fill="#FBBF24"/>
                 <polygon points="0,36 12,36 6,46" fill="#FDE68A"/>
                 <polygon points="4,43 8,43 6,46" fill="#1E293B"/>
                 <rect x="0" y="-5" width="12" height="6" rx="2" fill="#F472B6"/>
               </g>
 
-              <ellipse cx="210" cy="232" rx="190" ry="22" fill="#22C55E"/>
-              <ellipse cx="210" cy="236" rx="170" ry="16" fill="#16A34A"/>
+              <ellipse cx="210" cy="224" rx="190" ry="20" fill="#22C55E"/>
+              <ellipse cx="210" cy="228" rx="170" ry="14" fill="#16A34A"/>
 
-              <g transform="translate(95, 92)">
+              <g transform="translate(95, 86)">
                 <rect x="14" y="68" width="52" height="46" rx="14" fill="#D97706"/>
                 <path d="M 22 68 L 58 68 L 64 108 L 16 108 Z" fill="#F8FAFC"/>
                 <path d="M 16 104 L 64 104 L 70 134 L 10 134 Z" fill="#DC2626"/>
@@ -241,7 +241,7 @@
                 <path d="M 33 48 Q 40 56 47 48" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>
               </g>
 
-              <g transform="translate(172, 82)">
+              <g transform="translate(172, 76)">
                 <path d="M 20 72 L 60 72 L 65 114 L 15 114 Z" fill="#F8FAFC"/>
                 <rect x="17" y="110" width="20" height="32" rx="4" fill="#DC2626"/>
                 <rect x="43" y="110" width="20" height="32" rx="4" fill="#DC2626"/>
@@ -257,7 +257,7 @@
                 <path d="M 32 51 Q 40 60 48 51 Z" fill="#DC2626"/>
               </g>
 
-              <g transform="translate(252, 92)">
+              <g transform="translate(252, 86)">
                 <path d="M 14 42 Q 14 14 40 14 Q 66 14 66 42 L 70 76 L 10 76 Z" fill="#F8FAFC"/>
                 <path d="M 18 72 L 62 72 L 66 105 L 14 105 Z" fill="#F1F5F9"/>
                 <path d="M 14 102 L 66 102 L 71 134 L 9 134 Z" fill="#DC2626"/>
@@ -271,7 +271,7 @@
                 <path d="M 34 49 Q 40 56 46 49" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>
               </g>
             </svg>
-            <p class="text-center text-xs font-extrabold text-amber-200 tracking-wide mt-1">
+            <p class="text-center text-[11px] font-extrabold text-amber-200 tracking-wide mt-1">
               ✨ Belajar Sambil Bermain, Meraih Cita-Cita! ✨
             </p>
           </div>
@@ -279,15 +279,15 @@
       </div>
 
       <div class="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
-        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" class="w-full h-7 sm:h-10 fill-[#E2E8F0]">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" class="w-full h-5 sm:h-7 fill-[#E2E8F0]">
           <path d="M0,20 C300,65 900,-15 1200,25 L1200,60 L0,60 Z"></path>
         </svg>
       </div>
     </section>
 
     <!-- 1. SECTION SAMBUTAN KEPSEK (KIRI) & VISI MISI (KANAN) -->
-    <section id="profil-ringkas" class="max-w-6xl mx-auto px-4 sm:px-6 mt-4 relative z-20">
-      <div class="bg-slate-50 rounded-[2rem] p-5 sm:p-8 border-4 border-sky-300/80 playful-card grid lg:grid-cols-12 gap-6 items-start">
+    <section id="profil-ringkas" class="max-w-6xl mx-auto px-4 sm:px-6 mt-3 relative z-20">
+      <div class="bg-slate-50 rounded-[2rem] p-5 sm:p-7 border-4 border-sky-300/80 playful-card grid lg:grid-cols-12 gap-6 items-start">
         
         <div class="lg:col-span-5">
           <div onclick="openFullpageSambutan()" class="bg-gradient-to-br from-emerald-100/80 to-teal-100/80 hover:from-emerald-100 hover:to-teal-100 border-2 border-emerald-400/80 rounded-3xl p-5 cursor-pointer transition group relative overflow-hidden">
@@ -810,7 +810,7 @@
   <script>
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwf2gTDQPa4cTSu8y8x-MrMZZsiX30PphaiBnf85eQGLNUSihJ9EfV_5qfIepLh9gKa/exec';
 
-    const LOCAL_CACHE_KEY = 'sdn_srengseng_01_cache_v7';
+    const LOCAL_CACHE_KEY = 'sdn_srengseng_01_cache_v8';
     const isGasIframe = (typeof google !== 'undefined' && google.script && google.script.run);
 
     let initialInjected = null;
