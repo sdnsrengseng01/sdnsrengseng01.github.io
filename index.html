@@ -88,7 +88,7 @@
   <!-- NAVBAR CERIA ADEM -->
   <nav class="bg-slate-50/95 backdrop-blur-md border-b-4 border-amber-400 sticky top-0 z-40 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
-      <a href="#beranda" onclick="switchView('public')" class="flex items-center gap-3.5 group">
+      <a href="#beranda" onclick="event.preventDefault(); switchView('public');" class="flex items-center gap-3.5 group">
         <div class="w-12 h-12 bg-white border-2 border-amber-400 text-sky-700 rounded-2xl flex items-center justify-center font-bold text-xl shadow-xs group-hover:rotate-6 transition overflow-hidden p-1">
           <img src="https://lh3.googleusercontent.com/d/168--OeOvUvoMR0TcRj9AXGS1ngDfSrmK" alt="Logo SD Negeri Srengseng 01" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
           <i class="fa-solid fa-graduation-cap hidden"></i>
@@ -103,31 +103,29 @@
 
       <!-- Menu Desktop -->
       <div class="hidden md:flex items-center gap-2 lg:gap-3 text-sm font-extrabold text-slate-700">
-        <a href="#beranda" onclick="switchView('public')" class="px-3.5 py-2 rounded-full hover:bg-sky-200/70 hover:text-sky-900 transition flex items-center gap-1.5">
+        <a href="#beranda" onclick="event.preventDefault(); switchView('public');" class="px-3.5 py-2 rounded-full hover:bg-sky-200/70 hover:text-sky-900 transition flex items-center gap-1.5">
           <span>🏫</span> Beranda
         </a>
-        <a href="#profil-ringkas" onclick="switchView('public')" class="px-3.5 py-2 rounded-full hover:bg-amber-200/70 hover:text-amber-900 transition flex items-center gap-1.5">
+        <a href="#profil-ringkas" onclick="event.preventDefault(); switchView('public', 'profil-ringkas');" class="px-3.5 py-2 rounded-full hover:bg-amber-200/70 hover:text-amber-900 transition flex items-center gap-1.5">
           <span>🌈</span> Sambutan & Visi
         </a>
 
-        <!-- Dropdown Guru & Tendik (Buka di Windows Terpisah) -->
+        <!-- Dropdown Guru & Tendik (Buka di Halaman Web yang Sama) -->
         <div class="relative" id="desktop-guru-dropdown-wrap">
           <button type="button" onclick="toggleGuruDropdown(event)" id="btn-dropdown-guru" class="px-3.5 py-2 rounded-full hover:bg-emerald-200/70 hover:text-emerald-900 transition flex items-center gap-1.5 cursor-pointer">
             <span>👩‍🏫</span> Guru & Tendik <i class="fa-solid fa-chevron-down text-[11px] ml-0.5"></i>
           </button>
-          <div id="desktop-guru-dropdown" class="hidden absolute left-0 mt-2 w-52 bg-white border-2 border-emerald-300 rounded-2xl shadow-lg py-1.5 z-50">
-            <button type="button" onclick="openStaffWindow('Guru')" class="w-full text-left px-4 py-2 text-xs font-extrabold text-slate-700 hover:bg-emerald-100 hover:text-emerald-950 flex items-center justify-between transition">
-              <span class="flex items-center gap-2"><span>🍎</span> Tab Guru</span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-emerald-700"></i>
+          <div id="desktop-guru-dropdown" class="hidden absolute left-0 mt-2 w-48 bg-white border-2 border-emerald-300 rounded-2xl shadow-lg py-1.5 z-50">
+            <button type="button" onclick="openStaffPage('Guru')" class="w-full text-left px-4 py-2 text-xs font-extrabold text-slate-700 hover:bg-emerald-100 hover:text-emerald-950 flex items-center gap-2 transition">
+              <span>🍎</span> Tab Guru
             </button>
-            <button type="button" onclick="openStaffWindow('Tendik')" class="w-full text-left px-4 py-2 text-xs font-extrabold text-slate-700 hover:bg-emerald-100 hover:text-emerald-950 flex items-center justify-between transition">
-              <span class="flex items-center gap-2"><span>🗂️</span> Tab Tendik</span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-emerald-700"></i>
+            <button type="button" onclick="openStaffPage('Tendik')" class="w-full text-left px-4 py-2 text-xs font-extrabold text-slate-700 hover:bg-emerald-100 hover:text-emerald-950 flex items-center gap-2 transition">
+              <span>🗂️</span> Tab Tendik
             </button>
           </div>
         </div>
 
-        <a href="#berita" onclick="switchView('public')" class="px-3.5 py-2 rounded-full hover:bg-rose-200/70 hover:text-rose-900 transition flex items-center gap-1.5">
+        <a href="#berita" onclick="event.preventDefault(); switchView('public', 'berita');" class="px-3.5 py-2 rounded-full hover:bg-rose-200/70 hover:text-rose-900 transition flex items-center gap-1.5">
           <span>📰</span> Kabar Sekolah
         </a>
         <button id="nav-admin-btn" onclick="openAdminPanel()" class="hidden bg-amber-400 hover:bg-amber-500 text-slate-950 px-4 py-2 rounded-full text-xs font-extrabold shadow-xs border-2 border-amber-500 transition flex items-center gap-1.5">
@@ -143,29 +141,27 @@
 
     <!-- Dropdown Menu Mobile -->
     <div id="mobile-menu" class="hidden md:hidden border-t-2 border-amber-300 bg-slate-50 px-4 py-3 space-y-1.5 text-sm font-extrabold text-slate-700">
-      <a href="#beranda" onclick="switchView('public'); document.getElementById('mobile-menu').classList.add('hidden')" class="block py-2 px-3 rounded-xl hover:bg-sky-100 hover:text-sky-900">🏫 Beranda</a>
-      <a href="#profil-ringkas" onclick="switchView('public'); document.getElementById('mobile-menu').classList.add('hidden')" class="block py-2 px-3 rounded-xl hover:bg-amber-100 hover:text-amber-900">🌈 Sambutan & Visi</a>
+      <a href="#beranda" onclick="event.preventDefault(); switchView('public'); document.getElementById('mobile-menu').classList.add('hidden')" class="block py-2 px-3 rounded-xl hover:bg-sky-100 hover:text-sky-900">🏫 Beranda</a>
+      <a href="#profil-ringkas" onclick="event.preventDefault(); switchView('public', 'profil-ringkas'); document.getElementById('mobile-menu').classList.add('hidden')" class="block py-2 px-3 rounded-xl hover:bg-amber-100 hover:text-amber-900">🌈 Sambutan & Visi</a>
       <div>
         <button type="button" onclick="document.getElementById('mobile-guru-submenu').classList.toggle('hidden')" class="w-full text-left py-2 px-3 rounded-xl hover:bg-emerald-100 hover:text-emerald-900 flex items-center justify-between">
           <span>👩‍🏫 Guru & Tendik</span>
           <i class="fa-solid fa-chevron-down text-xs"></i>
         </button>
         <div id="mobile-guru-submenu" class="hidden pl-5 pr-2 py-1 space-y-1">
-          <button type="button" onclick="openStaffWindow('Guru'); document.getElementById('mobile-menu').classList.add('hidden')" class="w-full text-left py-1.5 px-3 rounded-lg text-xs font-extrabold text-emerald-900 hover:bg-emerald-100 flex items-center justify-between">
-            <span>🍎 Tab Guru</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          <button type="button" onclick="openStaffPage('Guru'); document.getElementById('mobile-menu').classList.add('hidden')" class="w-full text-left py-1.5 px-3 rounded-lg text-xs font-extrabold text-emerald-900 hover:bg-emerald-100 flex items-center gap-2">
+            <span>🍎</span> Tab Guru
           </button>
-          <button type="button" onclick="openStaffWindow('Tendik'); document.getElementById('mobile-menu').classList.add('hidden')" class="w-full text-left py-1.5 px-3 rounded-lg text-xs font-extrabold text-emerald-900 hover:bg-emerald-100 flex items-center justify-between">
-            <span>🗂️ Tab Tendik</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          <button type="button" onclick="openStaffPage('Tendik'); document.getElementById('mobile-menu').classList.add('hidden')" class="w-full text-left py-1.5 px-3 rounded-lg text-xs font-extrabold text-emerald-900 hover:bg-emerald-100 flex items-center gap-2">
+            <span>🗂️</span> Tab Tendik
           </button>
         </div>
       </div>
-      <a href="#berita" onclick="switchView('public'); document.getElementById('mobile-menu').classList.add('hidden')" class="block py-2 px-3 rounded-xl hover:bg-rose-100 hover:text-rose-900">📰 Kabar Sekolah</a>
+      <a href="#berita" onclick="event.preventDefault(); switchView('public', 'berita'); document.getElementById('mobile-menu').classList.add('hidden')" class="block py-2 px-3 rounded-xl hover:bg-rose-100 hover:text-rose-900">📰 Kabar Sekolah</a>
     </div>
   </nav>
 
-  <!-- ==================== TAMPILAN PUBLIK ==================== -->
+  <!-- ==================== TAMPILAN PUBLIK (BERANDA) ==================== -->
   <main id="public-view" class="flex-grow">
     
     <!-- HERO SECTION CERIA DENGAN ILUSTRASI ANAK SD -->
@@ -363,30 +359,7 @@
       </div>
     </section>
 
-    <!-- 2. SECTION GURU & TENAGA KEPENDIDIKAN (DISEMBUNYIKAN DEFAULT DI HALAMAN UTAMA) -->
-    <section id="guru" class="hidden max-w-6xl mx-auto px-4 sm:px-6 mt-10 mb-8">
-      <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <span class="inline-flex items-center gap-1.5 bg-amber-300 text-slate-950 font-extrabold text-xs px-3.5 py-1 rounded-full mb-2 shadow-2xs">
-            <span>🍎</span> Keluarga Besar SD Negeri Srengseng 01
-          </span>
-          <h2 id="guru-section-title" class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Bapak & Ibu Guru Hebat Kami</h2>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex bg-slate-50 border-2 border-emerald-300 rounded-full p-1 text-xs font-extrabold">
-            <button type="button" id="pill-tab-guru" onclick="switchStaffTabInPage('Guru')" class="px-3.5 py-1 rounded-full bg-emerald-600 text-white transition">Tab Guru</button>
-            <button type="button" id="pill-tab-tendik" onclick="switchStaffTabInPage('Tendik')" class="px-3.5 py-1 rounded-full text-slate-700 hover:bg-emerald-100 transition">Tab Tendik</button>
-          </div>
-          <button type="button" onclick="returnFromStaffWindow()" class="text-xs font-extrabold text-sky-900 hover:text-sky-950 bg-slate-50 border-2 border-sky-300 px-3.5 py-1.5 rounded-full transition">
-            <i class="fa-solid fa-arrow-left mr-1"></i> Halaman Utama
-          </button>
-        </div>
-      </div>
-
-      <div id="grid-guru" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
-    </section>
-
-    <!-- 3. SECTION BERITA & ARTIKEL SEKOLAH -->
+    <!-- 2. SECTION BERITA & ARTIKEL SEKOLAH -->
     <section id="berita" class="bg-slate-300/60 border-t-4 border-amber-400 mt-14 py-12 px-4 sm:px-6 relative overflow-hidden">
       <div class="max-w-6xl mx-auto relative z-10">
         <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
@@ -413,10 +386,40 @@
 
   </main>
 
+  <!-- ==================== HALAMAN FULLPAGE DAFTAR GURU / TENDIK (SATU HALAMAN WEB) ==================== -->
+  <section id="guru-list-view" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-sky-900 hover:text-sky-950 bg-slate-50 border-2 border-sky-300 px-4 py-2 rounded-full shadow-2xs transition">
+        <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+      </button>
+
+      <div class="inline-flex bg-slate-50 border-2 border-emerald-300 rounded-full p-1 text-xs font-extrabold shadow-2xs">
+        <button type="button" id="pill-tab-guru" onclick="openStaffPage('Guru')" class="px-4 py-1.5 rounded-full bg-emerald-600 text-white transition">🍎 Tab Guru</button>
+        <button type="button" id="pill-tab-tendik" onclick="openStaffPage('Tendik')" class="px-4 py-1.5 rounded-full text-slate-700 hover:bg-emerald-100 transition">🗂️ Tab Tendik</button>
+      </div>
+    </div>
+
+    <div class="bg-slate-50 rounded-[2rem] p-6 sm:p-8 border-4 border-emerald-300/90 playful-card">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 bg-amber-300 text-slate-950 font-extrabold text-xs px-3.5 py-1 rounded-full mb-2 shadow-2xs">
+            <span>🍎</span> Keluarga Besar SD Negeri Srengseng 01
+          </span>
+          <h2 id="guru-section-title" class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Bapak & Ibu Guru Hebat Kami</h2>
+        </div>
+        <p class="text-xs font-extrabold text-sky-900 bg-white border-2 border-sky-300 px-3.5 py-1.5 rounded-full">
+          👆 Klik kartu untuk melihat profil & pesan!
+        </p>
+      </div>
+
+      <div id="grid-guru" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </div>
+  </section>
+
   <!-- ==================== HALAMAN FULLPAGE IDENTITAS GURU / TENDIK ==================== -->
   <section id="guru-detail-view" class="hidden flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
-    <button onclick="backFromGuruDetail()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-sky-900 hover:text-sky-950 bg-slate-50 border-2 border-sky-300 px-4 py-2 rounded-full shadow-2xs mb-6 transition">
-      <i class="fa-solid fa-arrow-left"></i> Kembali
+    <button onclick="switchView('guru-list')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-sky-900 hover:text-sky-950 bg-slate-50 border-2 border-sky-300 px-4 py-2 rounded-full shadow-2xs mb-6 transition">
+      <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar
     </button>
 
     <div class="bg-slate-50 rounded-[2rem] overflow-hidden border-4 border-amber-400 playful-card p-6 sm:p-10">
@@ -463,8 +466,8 @@
       </div>
 
       <div class="mt-8 pt-6 border-t-2 border-dashed border-slate-300 flex justify-between items-center">
-        <button onclick="backFromGuruDetail()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white bg-sky-700 hover:bg-sky-800 px-5 py-2.5 rounded-full shadow-xs transition">
-          <i class="fa-solid fa-arrow-left"></i> Kembali
+        <button onclick="switchView('guru-list')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white bg-sky-700 hover:bg-sky-800 px-5 py-2.5 rounded-full shadow-xs transition">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar
         </button>
       </div>
     </div>
@@ -807,7 +810,7 @@
   <script>
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwf2gTDQPa4cTSu8y8x-MrMZZsiX30PphaiBnf85eQGLNUSihJ9EfV_5qfIepLh9gKa/exec';
 
-    const LOCAL_CACHE_KEY = 'sdn_srengseng_01_cache_v6';
+    const LOCAL_CACHE_KEY = 'sdn_srengseng_01_cache_v7';
     const isGasIframe = (typeof google !== 'undefined' && google.script && google.script.run);
 
     let initialInjected = null;
@@ -820,11 +823,7 @@
 
     let appData = initialInjected || { sambutan: {}, berita: [], guru: [] };
     let isLoggedIn = localStorage.getItem('school_admin_logged') === 'true';
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const paramStaffTab = urlParams.get('staffTab');
-    const isDedicatedStaffWindow = (paramStaffTab === 'Guru' || paramStaffTab === 'Tendik');
-    let activeGuruTab = isDedicatedStaffWindow ? paramStaffTab : 'Guru';
+    let activeGuruTab = 'Guru';
 
     function callBackend(action, payloadObj = {}) {
       return new Promise((resolve, reject) => {
@@ -867,67 +866,28 @@
       return url;
     }
 
-    function applyDedicatedStaffWindowMode() {
-      if (!isDedicatedStaffWindow) return;
-      document.getElementById('beranda').classList.add('hidden');
-      document.getElementById('profil-ringkas').classList.add('hidden');
-      document.getElementById('berita').classList.add('hidden');
-      document.getElementById('guru').classList.remove('hidden');
-      updateStaffTabUI();
-      renderPublicGuru();
-    }
-
     function updateStaffTabUI() {
       const titleEl = document.getElementById('guru-section-title');
       const btnGuru = document.getElementById('pill-tab-guru');
       const btnTendik = document.getElementById('pill-tab-tendik');
       if (activeGuruTab === 'Tendik') {
         titleEl.innerText = 'Tenaga Kependidikan Kami';
-        btnTendik.className = 'px-3.5 py-1 rounded-full bg-emerald-600 text-white transition';
-        btnGuru.className = 'px-3.5 py-1 rounded-full text-slate-700 hover:bg-emerald-100 transition';
+        btnTendik.className = 'px-4 py-1.5 rounded-full bg-emerald-600 text-white transition';
+        btnGuru.className = 'px-4 py-1.5 rounded-full text-slate-700 hover:bg-emerald-100 transition';
       } else {
         titleEl.innerText = 'Bapak & Ibu Guru Hebat Kami';
-        btnGuru.className = 'px-3.5 py-1 rounded-full bg-emerald-600 text-white transition';
-        btnTendik.className = 'px-3.5 py-1 rounded-full text-slate-700 hover:bg-emerald-100 transition';
+        btnGuru.className = 'px-4 py-1.5 rounded-full bg-emerald-600 text-white transition';
+        btnTendik.className = 'px-4 py-1.5 rounded-full text-slate-700 hover:bg-emerald-100 transition';
       }
     }
 
-    function switchStaffTabInPage(tabType) {
+    function openStaffPage(tabType) {
       activeGuruTab = tabType === 'Tendik' ? 'Tendik' : 'Guru';
-      updateStaffTabUI();
-      renderPublicGuru();
-    }
-
-    function openStaffWindow(tabType) {
-      const targetTab = tabType === 'Tendik' ? 'Tendik' : 'Guru';
       const menu = document.getElementById('desktop-guru-dropdown');
       if (menu) menu.classList.add('hidden');
-
-      const baseUrl = window.location.href.split('?')[0].split('#')[0];
-      const targetUrl = `${baseUrl}?staffTab=${encodeURIComponent(targetTab)}`;
-      const win = window.open(targetUrl, '_blank', 'noopener,noreferrer');
-      if (!win) {
-        window.location.href = targetUrl;
-      }
-    }
-
-    function returnFromStaffWindow() {
-      if (isDedicatedStaffWindow && window.opener && !window.opener.closed) {
-        window.close();
-        return;
-      }
-      const baseUrl = window.location.href.split('?')[0].split('#')[0];
-      window.location.href = baseUrl;
-    }
-
-    function backFromGuruDetail() {
-      if (isDedicatedStaffWindow) {
-        document.getElementById('guru-detail-view').classList.add('hidden');
-        document.getElementById('public-view').classList.remove('hidden');
-        applyDedicatedStaffWindowMode();
-      } else {
-        switchView('public');
-      }
+      updateStaffTabUI();
+      renderPublicGuru();
+      switchView('guru-list');
     }
 
     document.addEventListener('DOMContentLoaded', function() {
@@ -964,8 +924,6 @@
             if (!localCached) console.warn(err.message);
           });
       }
-
-      applyDedicatedStaffWindowMode();
     });
 
     function toggleGuruDropdown(e) {
@@ -1055,7 +1013,7 @@
       });
 
       if (list.length === 0) {
-        container.innerHTML = `<div class="col-span-full bg-slate-50 rounded-3xl border-2 border-sky-300 p-8 text-center text-slate-500 font-bold text-xs">Belum ada data untuk tab ${activeGuruTab}.</div>`;
+        container.innerHTML = `<div class="col-span-full bg-white rounded-3xl border-2 border-sky-300 p-8 text-center text-slate-500 font-bold text-xs">Belum ada data untuk tab ${activeGuruTab}.</div>`;
         return;
       }
       const cardAccents = [
@@ -1067,8 +1025,8 @@
       container.innerHTML = list.map((g, idx) => {
         const accent = cardAccents[idx % cardAccents.length];
         return `
-        <div onclick="openFullpageGuru('${g.id}')" class="bg-slate-50 hover:bg-white border-2 ${accent} rounded-3xl p-3.5 flex items-center gap-3 shadow-xs hover:shadow-md hover:-translate-y-0.5 cursor-pointer transition group min-w-0">
-          <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-amber-400 shrink-0 bg-white">
+        <div onclick="openFullpageGuru('${g.id}')" class="bg-white border-2 ${accent} rounded-3xl p-3.5 flex items-center gap-3 shadow-xs hover:shadow-md hover:-translate-y-0.5 cursor-pointer transition group min-w-0">
+          <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-amber-400 shrink-0 bg-slate-50">
             <img loading="lazy" decoding="async" src="${getThumbUrl(g.foto, 160) || 'https://placehold.co/150x150/e0f2fe/0369a1?text=Foto'}" alt="${g.nama}" class="w-full h-full ${g.foto ? 'face-focus face-focus-hover' : 'object-cover'} transition duration-200">
           </div>
           <div class="min-w-0 flex-1">
@@ -1185,20 +1143,19 @@
       switchView('public');
     }
 
-    function switchView(view) {
+    function switchView(view, anchorId = null) {
       document.getElementById('public-view').classList.toggle('hidden', view !== 'public');
+      document.getElementById('guru-list-view').classList.toggle('hidden', view !== 'guru-list');
       document.getElementById('guru-detail-view').classList.toggle('hidden', view !== 'guru-detail');
       document.getElementById('sambutan-view').classList.toggle('hidden', view !== 'sambutan');
       document.getElementById('berita-detail-view').classList.toggle('hidden', view !== 'berita-detail');
       document.getElementById('admin-view').classList.toggle('hidden', view !== 'admin');
-      if (view === 'public') {
-        if (isDedicatedStaffWindow) {
-          applyDedicatedStaffWindowMode();
-        } else {
-          document.getElementById('beranda').classList.remove('hidden');
-          document.getElementById('profil-ringkas').classList.remove('hidden');
-          document.getElementById('berita').classList.remove('hidden');
-          document.getElementById('guru').classList.add('hidden');
+
+      if (anchorId && view === 'public') {
+        const el = document.getElementById(anchorId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
         }
       }
       window.scrollTo(0, 0);
