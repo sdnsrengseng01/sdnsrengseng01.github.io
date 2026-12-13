@@ -110,17 +110,19 @@
           <span>🌈</span> Sambutan & Visi
         </a>
 
-        <!-- Dropdown Guru & Tendik -->
+        <!-- Dropdown Guru & Tendik (Buka di Windows Terpisah) -->
         <div class="relative" id="desktop-guru-dropdown-wrap">
           <button type="button" onclick="toggleGuruDropdown(event)" id="btn-dropdown-guru" class="px-3.5 py-2 rounded-full hover:bg-emerald-200/70 hover:text-emerald-900 transition flex items-center gap-1.5 cursor-pointer">
             <span>👩‍🏫</span> Guru & Tendik <i class="fa-solid fa-chevron-down text-[11px] ml-0.5"></i>
           </button>
-          <div id="desktop-guru-dropdown" class="hidden absolute left-0 mt-2 w-48 bg-white border-2 border-emerald-300 rounded-2xl shadow-lg py-1.5 z-50">
-            <button type="button" onclick="selectGuruTab('Guru')" class="w-full text-left px-4 py-2 text-xs font-extrabold text-slate-700 hover:bg-emerald-100 hover:text-emerald-950 flex items-center gap-2 transition">
-              <span>🍎</span> Tab Guru
+          <div id="desktop-guru-dropdown" class="hidden absolute left-0 mt-2 w-52 bg-white border-2 border-emerald-300 rounded-2xl shadow-lg py-1.5 z-50">
+            <button type="button" onclick="openStaffWindow('Guru')" class="w-full text-left px-4 py-2 text-xs font-extrabold text-slate-700 hover:bg-emerald-100 hover:text-emerald-950 flex items-center justify-between transition">
+              <span class="flex items-center gap-2"><span>🍎</span> Tab Guru</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-emerald-700"></i>
             </button>
-            <button type="button" onclick="selectGuruTab('Tendik')" class="w-full text-left px-4 py-2 text-xs font-extrabold text-slate-700 hover:bg-emerald-100 hover:text-emerald-950 flex items-center gap-2 transition">
-              <span>🗂️</span> Tab Tendik
+            <button type="button" onclick="openStaffWindow('Tendik')" class="w-full text-left px-4 py-2 text-xs font-extrabold text-slate-700 hover:bg-emerald-100 hover:text-emerald-950 flex items-center justify-between transition">
+              <span class="flex items-center gap-2"><span>🗂️</span> Tab Tendik</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-emerald-700"></i>
             </button>
           </div>
         </div>
@@ -149,8 +151,14 @@
           <i class="fa-solid fa-chevron-down text-xs"></i>
         </button>
         <div id="mobile-guru-submenu" class="hidden pl-5 pr-2 py-1 space-y-1">
-          <button type="button" onclick="selectGuruTab('Guru'); document.getElementById('mobile-menu').classList.add('hidden')" class="w-full text-left py-1.5 px-3 rounded-lg text-xs font-extrabold text-emerald-900 hover:bg-emerald-100">🍎 Tab Guru</button>
-          <button type="button" onclick="selectGuruTab('Tendik'); document.getElementById('mobile-menu').classList.add('hidden')" class="w-full text-left py-1.5 px-3 rounded-lg text-xs font-extrabold text-emerald-900 hover:bg-emerald-100">🗂️ Tab Tendik</button>
+          <button type="button" onclick="openStaffWindow('Guru'); document.getElementById('mobile-menu').classList.add('hidden')" class="w-full text-left py-1.5 px-3 rounded-lg text-xs font-extrabold text-emerald-900 hover:bg-emerald-100 flex items-center justify-between">
+            <span>🍎 Tab Guru</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </button>
+          <button type="button" onclick="openStaffWindow('Tendik'); document.getElementById('mobile-menu').classList.add('hidden')" class="w-full text-left py-1.5 px-3 rounded-lg text-xs font-extrabold text-emerald-900 hover:bg-emerald-100 flex items-center justify-between">
+            <span>🗂️ Tab Tendik</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </button>
         </div>
       </div>
       <a href="#berita" onclick="switchView('public'); document.getElementById('mobile-menu').classList.add('hidden')" class="block py-2 px-3 rounded-xl hover:bg-rose-100 hover:text-rose-900">📰 Kabar Sekolah</a>
@@ -355,8 +363,8 @@
       </div>
     </section>
 
-    <!-- 2. SECTION GURU & TENAGA KEPENDIDIKAN (DISEMBUNYIKAN DEFAULT, DIAKSES VIA DROPDOWN NAVBAR) -->
-    <section id="guru" class="hidden max-w-6xl mx-auto px-4 sm:px-6 mt-12">
+    <!-- 2. SECTION GURU & TENAGA KEPENDIDIKAN (DISEMBUNYIKAN DEFAULT DI HALAMAN UTAMA) -->
+    <section id="guru" class="hidden max-w-6xl mx-auto px-4 sm:px-6 mt-10 mb-8">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           <span class="inline-flex items-center gap-1.5 bg-amber-300 text-slate-950 font-extrabold text-xs px-3.5 py-1 rounded-full mb-2 shadow-2xs">
@@ -364,13 +372,13 @@
           </span>
           <h2 id="guru-section-title" class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Bapak & Ibu Guru Hebat Kami</h2>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <div class="inline-flex bg-slate-50 border-2 border-emerald-300 rounded-full p-1 text-xs font-extrabold">
-            <button type="button" id="pill-tab-guru" onclick="selectGuruTab('Guru', false)" class="px-3.5 py-1 rounded-full bg-emerald-600 text-white transition">Tab Guru</button>
-            <button type="button" id="pill-tab-tendik" onclick="selectGuruTab('Tendik', false)" class="px-3.5 py-1 rounded-full text-slate-700 hover:bg-emerald-100 transition">Tab Tendik</button>
+            <button type="button" id="pill-tab-guru" onclick="switchStaffTabInPage('Guru')" class="px-3.5 py-1 rounded-full bg-emerald-600 text-white transition">Tab Guru</button>
+            <button type="button" id="pill-tab-tendik" onclick="switchStaffTabInPage('Tendik')" class="px-3.5 py-1 rounded-full text-slate-700 hover:bg-emerald-100 transition">Tab Tendik</button>
           </div>
-          <button type="button" onclick="hideGuruSection()" class="text-xs font-extrabold text-slate-700 hover:text-slate-950 bg-slate-50 border-2 border-slate-300 px-3 py-1.5 rounded-full transition">
-            ✕ Sembunyikan
+          <button type="button" onclick="returnFromStaffWindow()" class="text-xs font-extrabold text-sky-900 hover:text-sky-950 bg-slate-50 border-2 border-sky-300 px-3.5 py-1.5 rounded-full transition">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Halaman Utama
           </button>
         </div>
       </div>
@@ -407,8 +415,8 @@
 
   <!-- ==================== HALAMAN FULLPAGE IDENTITAS GURU / TENDIK ==================== -->
   <section id="guru-detail-view" class="hidden flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
-    <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-sky-900 hover:text-sky-950 bg-slate-50 border-2 border-sky-300 px-4 py-2 rounded-full shadow-2xs mb-6 transition">
-      <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+    <button onclick="backFromGuruDetail()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-sky-900 hover:text-sky-950 bg-slate-50 border-2 border-sky-300 px-4 py-2 rounded-full shadow-2xs mb-6 transition">
+      <i class="fa-solid fa-arrow-left"></i> Kembali
     </button>
 
     <div class="bg-slate-50 rounded-[2rem] overflow-hidden border-4 border-amber-400 playful-card p-6 sm:p-10">
@@ -455,8 +463,8 @@
       </div>
 
       <div class="mt-8 pt-6 border-t-2 border-dashed border-slate-300 flex justify-between items-center">
-        <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white bg-sky-700 hover:bg-sky-800 px-5 py-2.5 rounded-full shadow-xs transition">
-          <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+        <button onclick="backFromGuruDetail()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white bg-sky-700 hover:bg-sky-800 px-5 py-2.5 rounded-full shadow-xs transition">
+          <i class="fa-solid fa-arrow-left"></i> Kembali
         </button>
       </div>
     </div>
@@ -799,7 +807,7 @@
   <script>
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwf2gTDQPa4cTSu8y8x-MrMZZsiX30PphaiBnf85eQGLNUSihJ9EfV_5qfIepLh9gKa/exec';
 
-    const LOCAL_CACHE_KEY = 'sdn_srengseng_01_cache_v5';
+    const LOCAL_CACHE_KEY = 'sdn_srengseng_01_cache_v6';
     const isGasIframe = (typeof google !== 'undefined' && google.script && google.script.run);
 
     let initialInjected = null;
@@ -812,8 +820,11 @@
 
     let appData = initialInjected || { sambutan: {}, berita: [], guru: [] };
     let isLoggedIn = localStorage.getItem('school_admin_logged') === 'true';
-    let activeGuruTab = 'Guru';
-    let isGuruSectionVisible = false;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramStaffTab = urlParams.get('staffTab');
+    const isDedicatedStaffWindow = (paramStaffTab === 'Guru' || paramStaffTab === 'Tendik');
+    let activeGuruTab = isDedicatedStaffWindow ? paramStaffTab : 'Guru';
 
     function callBackend(action, payloadObj = {}) {
       return new Promise((resolve, reject) => {
@@ -856,6 +867,69 @@
       return url;
     }
 
+    function applyDedicatedStaffWindowMode() {
+      if (!isDedicatedStaffWindow) return;
+      document.getElementById('beranda').classList.add('hidden');
+      document.getElementById('profil-ringkas').classList.add('hidden');
+      document.getElementById('berita').classList.add('hidden');
+      document.getElementById('guru').classList.remove('hidden');
+      updateStaffTabUI();
+      renderPublicGuru();
+    }
+
+    function updateStaffTabUI() {
+      const titleEl = document.getElementById('guru-section-title');
+      const btnGuru = document.getElementById('pill-tab-guru');
+      const btnTendik = document.getElementById('pill-tab-tendik');
+      if (activeGuruTab === 'Tendik') {
+        titleEl.innerText = 'Tenaga Kependidikan Kami';
+        btnTendik.className = 'px-3.5 py-1 rounded-full bg-emerald-600 text-white transition';
+        btnGuru.className = 'px-3.5 py-1 rounded-full text-slate-700 hover:bg-emerald-100 transition';
+      } else {
+        titleEl.innerText = 'Bapak & Ibu Guru Hebat Kami';
+        btnGuru.className = 'px-3.5 py-1 rounded-full bg-emerald-600 text-white transition';
+        btnTendik.className = 'px-3.5 py-1 rounded-full text-slate-700 hover:bg-emerald-100 transition';
+      }
+    }
+
+    function switchStaffTabInPage(tabType) {
+      activeGuruTab = tabType === 'Tendik' ? 'Tendik' : 'Guru';
+      updateStaffTabUI();
+      renderPublicGuru();
+    }
+
+    function openStaffWindow(tabType) {
+      const targetTab = tabType === 'Tendik' ? 'Tendik' : 'Guru';
+      const menu = document.getElementById('desktop-guru-dropdown');
+      if (menu) menu.classList.add('hidden');
+
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      const targetUrl = `${baseUrl}?staffTab=${encodeURIComponent(targetTab)}`;
+      const win = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      if (!win) {
+        window.location.href = targetUrl;
+      }
+    }
+
+    function returnFromStaffWindow() {
+      if (isDedicatedStaffWindow && window.opener && !window.opener.closed) {
+        window.close();
+        return;
+      }
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      window.location.href = baseUrl;
+    }
+
+    function backFromGuruDetail() {
+      if (isDedicatedStaffWindow) {
+        document.getElementById('guru-detail-view').classList.add('hidden');
+        document.getElementById('public-view').classList.remove('hidden');
+        applyDedicatedStaffWindowMode();
+      } else {
+        switchView('public');
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
       document.getElementById('brt-tanggal').valueAsDate = new Date();
       if (isLoggedIn) document.getElementById('nav-admin-btn').classList.remove('hidden');
@@ -890,49 +964,14 @@
             if (!localCached) console.warn(err.message);
           });
       }
+
+      applyDedicatedStaffWindowMode();
     });
 
     function toggleGuruDropdown(e) {
       e.stopPropagation();
       const menu = document.getElementById('desktop-guru-dropdown');
       menu.classList.toggle('hidden');
-    }
-
-    function selectGuruTab(tabType, shouldScroll = true) {
-      activeGuruTab = tabType === 'Tendik' ? 'Tendik' : 'Guru';
-      isGuruSectionVisible = true;
-
-      const desktopMenu = document.getElementById('desktop-guru-dropdown');
-      if (desktopMenu) desktopMenu.classList.add('hidden');
-
-      switchView('public', false);
-      const sectionEl = document.getElementById('guru');
-      sectionEl.classList.remove('hidden');
-
-      const titleEl = document.getElementById('guru-section-title');
-      const btnGuru = document.getElementById('pill-tab-guru');
-      const btnTendik = document.getElementById('pill-tab-tendik');
-
-      if (activeGuruTab === 'Tendik') {
-        titleEl.innerText = 'Tenaga Kependidikan Kami';
-        btnTendik.className = 'px-3.5 py-1 rounded-full bg-emerald-600 text-white transition';
-        btnGuru.className = 'px-3.5 py-1 rounded-full text-slate-700 hover:bg-emerald-100 transition';
-      } else {
-        titleEl.innerText = 'Bapak & Ibu Guru Hebat Kami';
-        btnGuru.className = 'px-3.5 py-1 rounded-full bg-emerald-600 text-white transition';
-        btnTendik.className = 'px-3.5 py-1 rounded-full text-slate-700 hover:bg-emerald-100 transition';
-      }
-
-      renderPublicGuru();
-
-      if (shouldScroll) {
-        sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    function hideGuruSection() {
-      isGuruSectionVisible = false;
-      document.getElementById('guru').classList.add('hidden');
     }
 
     function saveLocalCache(data) {
@@ -1146,13 +1185,23 @@
       switchView('public');
     }
 
-    function switchView(view, scrollTop = true) {
+    function switchView(view) {
       document.getElementById('public-view').classList.toggle('hidden', view !== 'public');
       document.getElementById('guru-detail-view').classList.toggle('hidden', view !== 'guru-detail');
       document.getElementById('sambutan-view').classList.toggle('hidden', view !== 'sambutan');
       document.getElementById('berita-detail-view').classList.toggle('hidden', view !== 'berita-detail');
       document.getElementById('admin-view').classList.toggle('hidden', view !== 'admin');
-      if (scrollTop) window.scrollTo(0, 0);
+      if (view === 'public') {
+        if (isDedicatedStaffWindow) {
+          applyDedicatedStaffWindowMode();
+        } else {
+          document.getElementById('beranda').classList.remove('hidden');
+          document.getElementById('profil-ringkas').classList.remove('hidden');
+          document.getElementById('berita').classList.remove('hidden');
+          document.getElementById('guru').classList.add('hidden');
+        }
+      }
+      window.scrollTo(0, 0);
     }
 
     function switchAdminTab(tab) {
