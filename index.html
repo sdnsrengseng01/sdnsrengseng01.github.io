@@ -526,8 +526,8 @@
     </button>
 
     <article class="bg-slate-50 rounded-[2rem] overflow-hidden border-4 border-amber-400 playful-card">
-      <div id="full-baca-foto-wrap" class="hidden w-full max-h-[420px] bg-slate-200 overflow-hidden border-b-2 border-amber-300">
-        <img id="full-baca-foto" src="" alt="Foto Dokumentasi Berita" class="w-full h-full max-h-[420px] object-cover">
+      <div id="full-baca-foto-wrap" class="hidden w-full max-h-[440px] bg-slate-200 overflow-hidden border-b-2 border-amber-300">
+        <img id="full-baca-foto" src="" alt="Foto Dokumentasi Berita" class="w-full h-full max-h-[440px] object-cover">
       </div>
       <div class="p-6 sm:p-10">
         <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-600 mb-4">
@@ -823,10 +823,9 @@
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT KAMU DI BAWAH INI AGAR JALAN DI GITHUB PAGES:
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwf2gTDQPa4cTSu8y8x-MrMZZsiX30PphaiBnf85eQGLNUSihJ9EfV_5qfIepLh9gKa/exec';
 
-    const LOCAL_CACHE_KEY = 'sdn_srengseng_01_cache_v2';
+    const LOCAL_CACHE_KEY = 'sdn_srengseng_01_cache_v3';
     const isGasIframe = (typeof google !== 'undefined' && google.script && google.script.run);
 
     let initialInjected = null;
@@ -840,7 +839,6 @@
     let appData = initialInjected || { sambutan: {}, berita: [], guru: [] };
     let isLoggedIn = localStorage.getItem('school_admin_logged') === 'true';
 
-    // Helper Universal: Otomatis pakai google.script.run jika di GAS, atau fetch() jika di GitHub Pages
     function callBackend(action, payloadObj = {}) {
       return new Promise((resolve, reject) => {
         if (isGasIframe) {
@@ -936,7 +934,6 @@
       syncGuruPreview();
     }
 
-    // ========== RENDER Sambutan Kepala Sekolah ==========
     function renderSambutan() {
       const s = appData.sambutan || {};
       const fotoDefault = 'https://placehold.co/200x200/e0f2fe/0369a1?text=Kepsek';
@@ -968,7 +965,6 @@
       switchView('sambutan');
     }
 
-    // ========== RENDER TAMPILAN PUBLIK ==========
     function getBadgeColor(kat) {
       if (kat === 'Prestasi') return 'bg-amber-300 text-slate-950';
       if (kat === 'Pengumuman') return 'bg-rose-200 text-rose-950';
@@ -1035,6 +1031,10 @@
       const borderColors = ['border-sky-300', 'border-amber-400', 'border-emerald-300'];
       container.innerHTML = list.map((b, idx) => `
         <article class="bg-slate-50 hover:bg-white rounded-3xl border-2 ${borderColors[idx % borderColors.length]} overflow-hidden playful-card flex flex-col">
+          ${b.foto ? `
+          <div onclick="openFullpageBaca('${b.id}')" class="w-full h-44 bg-slate-200 overflow-hidden border-b-2 border-slate-200 cursor-pointer group">
+            <img loading="lazy" decoding="async" src="${getThumbUrl(b.foto, 600)}" alt="${b.judul}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+          </div>` : ''}
           <div class="p-5 flex-grow flex flex-col">
             <div class="flex items-center justify-between gap-2 text-[11px] text-slate-600 font-bold mb-2.5">
               <span class="${getBadgeColor(b.kategori)} font-extrabold text-[11px] px-3 py-0.5 rounded-full flex items-center gap-1">${getBadgeEmoji(b.kategori)} ${b.kategori}</span>
@@ -1053,6 +1053,15 @@
     function openFullpageBaca(id) {
       const item = appData.berita.find(b => b.id === id);
       if (!item) return;
+      const fotoWrap = document.getElementById('full-baca-foto-wrap');
+      const fotoEl = document.getElementById('full-baca-foto');
+      if (item.foto) {
+        fotoEl.src = getThumbUrl(item.foto, 1000);
+        fotoWrap.classList.remove('hidden');
+      } else {
+        fotoEl.src = '';
+        fotoWrap.classList.add('hidden');
+      }
       document.getElementById('full-baca-kat').innerText = item.kategori;
       document.getElementById('full-baca-tgl').innerText = item.tanggal;
       document.getElementById('full-baca-judul').innerText = item.judul;
@@ -1060,7 +1069,6 @@
       switchView('berita-detail');
     }
 
-    // ========== AUTH & NAVIGASI VIEW ==========
     function openAdminPanel() {
       if (isLoggedIn) {
         switchView('admin');
@@ -1115,7 +1123,6 @@
       });
     }
 
-    // ========== KOMPRESI GAMBAR OTOMATIS ==========
     function compressImage(file, maxWidth = 900, quality = 0.75) {
       return new Promise((resolve) => {
         if (!file) return resolve(null);
@@ -1137,7 +1144,6 @@
       });
     }
 
-    // ========== SIMPAN Sambutan Kepala Sekolah DI ADMIN ==========
     async function handleSaveSambutan(e) {
       e.preventDefault();
       showLoader('Menyimpan sambutan & foto kepala sekolah...');
@@ -1165,7 +1171,6 @@
         .catch(handleServerError);
     }
 
-    // ========== TEMPLATE PREVIEW GURU DI ADMIN ==========
     function syncGuruPreview(tempFotoUrl = null) {
       const nama = document.getElementById('gru-nama').value.trim();
       const jabatan = document.getElementById('gru-jabatan').value.trim();
@@ -1176,7 +1181,7 @@
       const motto = document.getElementById('gru-motto').value.trim();
       const pesan = document.getElementById('gru-pesan').value.trim();
       const existingFoto = document.getElementById('gru-existing-foto').value;
-      const defaultFoto = 'https://placehold.co/150x180/e0f2fe/0369a1?text=Foto';
+      const defaultFoto = 'https://placehold.co/150x180/e2e8f0/475569?text=Foto';
 
       document.getElementById('preview-guru-nama').innerText = nama || 'Nama Guru / Tendik';
       document.getElementById('preview-guru-jabatan').innerText = jabatan || 'Jabatan / Tugas Mengajar';
@@ -1202,7 +1207,6 @@
       reader.readAsDataURL(file);
     }
 
-    // ========== CRUD BERITA & GURU DI ADMIN ==========
     function renderAdminTables() {
       document.getElementById('admin-table-guru').innerHTML = appData.guru.map(g => `
         <tr class="hover:bg-white">
