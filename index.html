@@ -982,9 +982,8 @@
   <script>
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwf2gTDQPa4cTSu8y8x-MrMZZsiX30PphaiBnf85eQGLNUSihJ9EfV_5qfIepLh9gKa/exec';
 
-    // PIN / Password khusus menu Aplikasi Guru (bisa angka PIN atau kata sandi)
+    // PIN / Password khusus menu Aplikasi Guru (selalu diminta setiap kali klik Login Guru)
     const GURU_ACCESS_PIN = '123456';
-    const GURU_SESSION_KEY = 'sdnsr01_guru_unlocked';
 
     // Daftar Aplikasi Data Guru
     const GURU_APPS = [
@@ -1076,10 +1075,6 @@
       }
     });
 
-    function isGuruUnlocked() {
-      return sessionStorage.getItem(GURU_SESSION_KEY) === 'true';
-    }
-
     function closeGuruPinModal() {
       document.getElementById('modal-guru-pin').classList.add('hidden');
       document.getElementById('guru-pin-input').value = '';
@@ -1091,7 +1086,6 @@
       const entered = document.getElementById('guru-pin-input').value.trim();
       const errEl = document.getElementById('guru-pin-error');
       if (entered === GURU_ACCESS_PIN) {
-        sessionStorage.setItem(GURU_SESSION_KEY, 'true');
         closeGuruPinModal();
         renderGuruApps();
         switchView('guru-apps');
@@ -1102,7 +1096,6 @@
     }
 
     function lockGuruApps() {
-      sessionStorage.removeItem(GURU_SESSION_KEY);
       switchView('public');
     }
 
@@ -1135,15 +1128,10 @@
     }
 
     function openGuruAppsPage() {
-      if (isGuruUnlocked()) {
-        renderGuruApps();
-        switchView('guru-apps');
-      } else {
-        document.getElementById('guru-pin-error').classList.add('hidden');
-        document.getElementById('guru-pin-input').value = '';
-        document.getElementById('modal-guru-pin').classList.remove('hidden');
-        setTimeout(() => document.getElementById('guru-pin-input').focus(), 50);
-      }
+      document.getElementById('guru-pin-error').classList.add('hidden');
+      document.getElementById('guru-pin-input').value = '';
+      document.getElementById('modal-guru-pin').classList.remove('hidden');
+      setTimeout(() => document.getElementById('guru-pin-input').focus(), 50);
     }
 
     function callBackend(action, payloadObj = {}) {
