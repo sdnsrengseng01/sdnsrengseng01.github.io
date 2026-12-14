@@ -504,8 +504,12 @@
 
     <div class="bg-slate-50 rounded-[2rem] overflow-hidden border-4 border-amber-400 playful-card p-6 sm:p-10">
       <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
-        <div class="w-full max-w-[220px] sm:max-w-[250px] rounded-3xl overflow-hidden border-4 border-sky-300 shadow-md bg-white shrink-0">
-          <img id="full-guru-foto" src="" alt="Foto Guru" class="w-full h-auto block object-contain">
+        <!-- Foto Profil Guru Bisa Diklik untuk Mode Full -->
+        <div onclick="openImageLightbox(this.querySelector('img').dataset.fullsrc || this.querySelector('img').src, document.getElementById('full-guru-nama').innerText)" title="Klik untuk melihat foto dalam mode layar penuh" class="relative w-full max-w-[220px] sm:max-w-[250px] rounded-3xl overflow-hidden border-4 border-sky-300 shadow-md bg-white shrink-0 cursor-zoom-in group">
+          <img id="full-guru-foto" src="" alt="Foto Guru" class="w-full h-auto block object-contain group-hover:scale-[1.02] transition duration-200">
+          <span class="absolute bottom-2.5 right-2.5 bg-slate-950/75 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
+            <i class="fa-solid fa-expand"></i> Full
+          </span>
         </div>
         <div class="flex-1 w-full text-center sm:text-left space-y-3">
           <span id="full-guru-kategori" class="inline-block text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full bg-amber-300 text-slate-950"></span>
@@ -564,8 +568,11 @@
         
         <!-- KOLOM KIRI: Foto Full Kepala Sekolah + Identitas -->
         <div class="md:col-span-4 bg-gradient-to-b from-sky-900 to-sky-800 text-white rounded-3xl p-4 sm:p-5 border-2 border-amber-400 shadow-sm text-center">
-          <div class="w-full max-w-[240px] md:max-w-full mx-auto rounded-2xl overflow-hidden border-4 border-amber-300 bg-white shadow-md">
-            <img id="full-sambutan-foto" src="" alt="Kepala Sekolah" class="w-full h-auto block object-contain">
+          <div onclick="openImageLightbox(this.querySelector('img').dataset.fullsrc || this.querySelector('img').src, document.getElementById('full-sambutan-nama').innerText)" title="Klik untuk melihat foto dalam mode layar penuh" class="relative w-full max-w-[240px] md:max-w-full mx-auto rounded-2xl overflow-hidden border-4 border-amber-300 bg-white shadow-md cursor-zoom-in group">
+            <img id="full-sambutan-foto" src="" alt="Kepala Sekolah" class="w-full h-auto block object-contain group-hover:scale-[1.02] transition duration-200">
+            <span class="absolute bottom-2.5 right-2.5 bg-slate-950/75 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
+              <i class="fa-solid fa-expand"></i> Full
+            </span>
           </div>
           <div class="mt-4">
             <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-amber-300 text-slate-950 px-3 py-1 rounded-full mb-2">
@@ -595,23 +602,18 @@
     </article>
   </section>
 
-  <!-- ==================== HALAMAN FULLPAGE BACA BERITA (GAMBAR DI SAMPING) + SIDEBAR ARSIP ==================== -->
+  <!-- ==================== HALAMAN FULLPAGE BACA BERITA (GAMBAR DI SEBELAH KANAN BERITA) + SIDEBAR ARSIP ==================== -->
   <section id="berita-detail-view" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
     <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-sky-900 hover:text-sky-950 bg-slate-50 border-2 border-sky-300 px-4 py-2 rounded-full shadow-2xs mb-6 transition">
       <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
     </button>
 
     <div class="grid lg:grid-cols-12 gap-6 items-start">
-      <!-- Konten Artikel Utama: Gambar di Kiri, Teks Berita di Kanan -->
+      <!-- Konten Artikel Utama: Teks Berita di Kiri, Gambar Dokumentasi di Kanan -->
       <article class="lg:col-span-9 bg-slate-50 rounded-[2rem] overflow-hidden border-4 border-amber-400 playful-card p-5 sm:p-7">
         <div id="full-baca-layout" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           
-          <!-- Kolom Gambar Utuh di Samping Kiri -->
-          <div id="full-baca-foto-wrap" class="hidden md:col-span-5 bg-white rounded-3xl border-2 border-amber-300 overflow-hidden shadow-xs p-2">
-            <img id="full-baca-foto" src="" alt="Foto Dokumentasi Berita" class="w-full h-auto block object-contain rounded-2xl">
-          </div>
-
-          <!-- Kolom Teks Berita di Samping Kanan -->
+          <!-- Kolom Teks Berita di Sebelah Kiri -->
           <div id="full-baca-text-wrap" class="md:col-span-7 flex flex-col">
             <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-600 mb-3">
               <span id="full-baca-kat" class="bg-amber-300 text-slate-950 font-extrabold px-3.5 py-1 rounded-full"></span>
@@ -619,14 +621,22 @@
             </div>
             <h2 id="full-baca-judul" class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4 leading-snug"></h2>
             <div id="full-baca-isi" class="text-sm sm:text-base text-slate-700 font-semibold leading-relaxed whitespace-pre-line"></div>
+          </div>
 
-            <div class="mt-8 pt-6 border-t-2 border-dashed border-slate-300 flex justify-between items-center">
-              <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white bg-sky-700 hover:bg-sky-800 px-5 py-2.5 rounded-full shadow-xs transition">
-                <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
-              </button>
+          <!-- Kolom Gambar Utuh di Sebelah Kanan Berita (Bisa Diklik Fullscreen) -->
+          <div id="full-baca-foto-wrap" onclick="openImageLightbox(document.getElementById('full-baca-foto').dataset.fullsrc || document.getElementById('full-baca-foto').src, document.getElementById('full-baca-judul').innerText)" title="Klik gambar untuk melihat mode layar penuh" class="hidden md:col-span-5 relative bg-white rounded-3xl border-2 border-amber-300 overflow-hidden shadow-xs p-2 cursor-zoom-in group">
+            <img id="full-baca-foto" src="" alt="Foto Dokumentasi Berita" class="w-full h-auto block object-contain rounded-2xl group-hover:scale-[1.01] transition duration-200">
+            <div class="mt-2 flex items-center justify-center gap-1.5 text-[11px] font-extrabold text-sky-800 bg-sky-50 border border-sky-200 py-1.5 px-3 rounded-xl group-hover:bg-sky-100 transition">
+              <i class="fa-solid fa-magnifying-glass-plus"></i> Klik gambar untuk mode layar penuh
             </div>
           </div>
 
+        </div>
+
+        <div class="mt-8 pt-6 border-t-2 border-dashed border-slate-300 flex justify-between items-center">
+          <button onclick="switchView('public')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white bg-sky-700 hover:bg-sky-800 px-5 py-2.5 rounded-full shadow-xs transition">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+          </button>
         </div>
       </article>
 
@@ -645,6 +655,30 @@
       </aside>
     </div>
   </section>
+
+  <!-- ==================== LIGHTBOX / FULLSCREEN VIEWER GAMBAR ==================== -->
+  <div id="image-lightbox" onclick="closeImageLightbox(event)" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-xs z-50 flex flex-col">
+    <!-- Toolbar Atas -->
+    <div onclick="event.stopPropagation()" class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 bg-slate-900/90 border-b border-slate-700 text-white shrink-0">
+      <p id="lightbox-caption" class="text-xs sm:text-sm font-bold text-slate-200 truncate max-w-xs sm:max-w-lg">Tampilan Penuh</p>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleLightboxZoom()" id="btn-lightbox-zoom" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-magnifying-glass-plus"></i> <span id="lightbox-zoom-label">Perbesar</span>
+        </button>
+        <a id="lightbox-newtab" href="#" target="_blank" rel="noopener noreferrer" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> <span class="hidden sm:inline">Tab Baru</span>
+        </a>
+        <button type="button" onclick="closeImageLightbox()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-xmark"></i> Tutup
+        </button>
+      </div>
+    </div>
+
+    <!-- Area Gambar Full -->
+    <div id="lightbox-scroll-area" class="flex-1 overflow-auto flex items-center justify-center p-3 sm:p-6">
+      <img id="lightbox-img" src="" alt="Tampilan Penuh" onclick="event.stopPropagation(); toggleLightboxZoom();" class="max-h-[86vh] max-w-[94vw] w-auto h-auto object-contain rounded-2xl shadow-2xl border-2 border-slate-700 cursor-zoom-in transition-all duration-200">
+    </div>
+  </div>
 
   <!-- ==================== PANEL ADMIN ==================== -->
   <section id="admin-view" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
@@ -954,7 +988,7 @@
     const GURU_ACCESS_PIN = '123456';
     const GURU_SESSION_KEY = 'sdnsr01_guru_unlocked';
 
-    // Daftar Aplikasi Data Guru: ganti URL & judul sesuai aplikasi data yang sudah kamu buat
+    // Daftar Aplikasi Data Guru
     const GURU_APPS = [
       {
         emoji: '📋',
@@ -976,7 +1010,7 @@
       }
     ];
 
-    const LOCAL_CACHE_KEY = 'sdn_srengseng_01_cache_v10';
+    const LOCAL_CACHE_KEY = 'sdn_srengseng_01_cache_v11';
     const isGasIframe = (typeof google !== 'undefined' && google.script && google.script.run);
 
     let initialInjected = null;
@@ -990,6 +1024,59 @@
     let appData = initialInjected || { sambutan: {}, berita: [], guru: [] };
     let isLoggedIn = localStorage.getItem('school_admin_logged') === 'true';
     let activeGuruTab = 'Guru';
+    let lightboxZoomed = false;
+
+    function openImageLightbox(url, caption = '') {
+      if (!url) return;
+      const lightbox = document.getElementById('image-lightbox');
+      const imgEl = document.getElementById('lightbox-img');
+      const capEl = document.getElementById('lightbox-caption');
+      const newTabEl = document.getElementById('lightbox-newtab');
+
+      lightboxZoomed = false;
+      imgEl.className = 'max-h-[86vh] max-w-[94vw] w-auto h-auto object-contain rounded-2xl shadow-2xl border-2 border-slate-700 cursor-zoom-in transition-all duration-200';
+      document.getElementById('lightbox-zoom-label').innerText = 'Perbesar';
+      document.querySelector('#btn-lightbox-zoom i').className = 'fa-solid fa-magnifying-glass-plus';
+
+      imgEl.src = url;
+      capEl.innerText = caption || 'Tampilan Penuh';
+      newTabEl.href = url;
+      lightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function toggleLightboxZoom() {
+      const imgEl = document.getElementById('lightbox-img');
+      const labelEl = document.getElementById('lightbox-zoom-label');
+      const iconEl = document.querySelector('#btn-lightbox-zoom i');
+      lightboxZoomed = !lightboxZoomed;
+
+      if (lightboxZoomed) {
+        imgEl.className = 'max-h-none max-w-none w-auto h-auto rounded-2xl shadow-2xl border-2 border-slate-700 cursor-zoom-out transition-all duration-200';
+        labelEl.innerText = 'Perkecil';
+        iconEl.className = 'fa-solid fa-magnifying-glass-minus';
+      } else {
+        imgEl.className = 'max-h-[86vh] max-w-[94vw] w-auto h-auto object-contain rounded-2xl shadow-2xl border-2 border-slate-700 cursor-zoom-in transition-all duration-200';
+        labelEl.innerText = 'Perbesar';
+        iconEl.className = 'fa-solid fa-magnifying-glass-plus';
+      }
+    }
+
+    function closeImageLightbox(e) {
+      if (e && e.target && e.target.id !== 'image-lightbox' && e.target.id !== 'lightbox-scroll-area') return;
+      document.getElementById('image-lightbox').classList.add('hidden');
+      document.getElementById('lightbox-img').src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const lb = document.getElementById('image-lightbox');
+        if (lb && !lb.classList.contains('hidden')) {
+          closeImageLightbox();
+        }
+      }
+    });
 
     function isGuruUnlocked() {
       return sessionStorage.getItem(GURU_SESSION_KEY) === 'true';
@@ -1218,7 +1305,9 @@
 
     function openFullpageSambutan() {
       const s = appData.sambutan || {};
-      document.getElementById('full-sambutan-foto').src = getThumbUrl(s.foto, 700) || 'https://placehold.co/600x800/e0f2fe/0369a1?text=Kepsek';
+      const fotoEl = document.getElementById('full-sambutan-foto');
+      fotoEl.src = getThumbUrl(s.foto, 700) || 'https://placehold.co/600x800/e0f2fe/0369a1?text=Kepsek';
+      fotoEl.dataset.fullsrc = getThumbUrl(s.foto, 1600) || fotoEl.src;
       document.getElementById('full-sambutan-nama').innerText = s.nama || 'Kepala Sekolah';
       document.getElementById('full-sambutan-jabatan').innerText = s.jabatan || 'Kepala Sekolah';
       document.getElementById('full-sambutan-judul').innerText = s.judul || 'Sambutan Kepala Sekolah';
@@ -1278,7 +1367,9 @@
     function openFullpageGuru(id) {
       const g = appData.guru.find(x => String(x.id) === String(id));
       if (!g) return;
-      document.getElementById('full-guru-foto').src = getThumbUrl(g.foto, 700) || 'https://placehold.co/600x800/e0f2fe/0369a1?text=Foto';
+      const fotoEl = document.getElementById('full-guru-foto');
+      fotoEl.src = getThumbUrl(g.foto, 700) || 'https://placehold.co/600x800/e0f2fe/0369a1?text=Foto';
+      fotoEl.dataset.fullsrc = getThumbUrl(g.foto, 1600) || fotoEl.src;
       document.getElementById('full-guru-kategori').innerText = g.kategori || 'Guru & Tendik';
       document.getElementById('full-guru-nama').innerText = g.nama || '';
       document.getElementById('full-guru-jabatan').innerText = g.jabatan || '';
@@ -1378,10 +1469,12 @@
 
       if (item.foto) {
         fotoEl.src = getThumbUrl(item.foto, 1000);
+        fotoEl.dataset.fullsrc = getThumbUrl(item.foto, 1800);
         fotoWrap.classList.remove('hidden');
         textWrap.className = 'md:col-span-7 flex flex-col';
       } else {
         fotoEl.src = '';
+        fotoEl.dataset.fullsrc = '';
         fotoWrap.classList.add('hidden');
         textWrap.className = 'md:col-span-12 flex flex-col';
       }
