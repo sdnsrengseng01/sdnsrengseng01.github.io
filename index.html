@@ -136,10 +136,6 @@
           <span>📰</span> Kabar Sekolah
         </a>
 
-        <button type="button" onclick="openGuruAppsPage()" class="px-3 py-2 rounded-full bg-indigo-100/90 hover:bg-indigo-200 text-indigo-950 border border-indigo-300 transition flex items-center gap-1.5 cursor-pointer">
-          <span>📊</span> Aplikasi Guru
-        </button>
-
         <button id="nav-admin-btn" onclick="openAdminPanel()" class="hidden bg-amber-400 hover:bg-amber-500 text-slate-950 px-4 py-2 rounded-full text-xs font-extrabold shadow-xs border-2 border-amber-500 transition flex items-center gap-1.5">
           <i class="fa-solid fa-sliders"></i> Panel Admin
         </button>
@@ -170,9 +166,6 @@
         </div>
       </div>
       <a href="#berita" onclick="event.preventDefault(); switchView('public', 'berita'); document.getElementById('mobile-menu').classList.add('hidden')" class="block py-2 px-3 rounded-xl hover:bg-rose-100 hover:text-rose-900">📰 Kabar Sekolah</a>
-      <button type="button" onclick="openGuruAppsPage(); document.getElementById('mobile-menu').classList.add('hidden')" class="w-full text-left py-2 px-3 rounded-xl bg-indigo-100/80 hover:bg-indigo-200 text-indigo-950 flex items-center gap-2">
-        <span>📊</span> Aplikasi Guru
-      </button>
     </div>
   </nav>
 
@@ -196,7 +189,7 @@
             Selamat Datang di Portal Resmi SD Negeri Srengseng 01
           </div>
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold leading-[1.15] tracking-tight drop-shadow-xs">
-            Tumbuh Bersama dalam Lingkungan Belajar yang <span class="text-amber-300">Menyenangkan!</span>
+            Tumbuh Bersama dalam Lingkungan Belajar yang <span class="text-white">Menyenangkan!</span>
           </h2>
           <p class="mt-2.5 text-sky-100 text-xs sm:text-sm font-semibold leading-relaxed max-w-2xl mx-auto lg:mx-0">
             Ruang informasi ceria bagi ayah, bunda, adik-adik siswa hebat, dan masyarakat untuk mengenal kegiatan seru, bapak/ibu guru penyayang, serta prestasi sekolah kita! 🚀📚
@@ -974,9 +967,14 @@
         </p>
         <p class="mt-1 text-sky-200/80 font-semibold">&copy; 2026 Hak Cipta Dilindungi. Dikelola oleh Tim IT & Tata Usaha Sekolah.</p>
       </div>
-      <button onclick="openAdminPanel()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2 rounded-full flex items-center gap-2 shadow-xs transition">
-        <i class="fa-solid fa-shield-halved"></i> Login Admin
-      </button>
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <button type="button" onclick="openGuruAppsPage()" class="bg-sky-800 hover:bg-sky-700 text-white border border-sky-500 font-extrabold px-4 py-2 rounded-full flex items-center gap-2 shadow-xs transition">
+          <i class="fa-solid fa-chalkboard-user"></i> Login Guru
+        </button>
+        <button type="button" onclick="openAdminPanel()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2 rounded-full flex items-center gap-2 shadow-xs transition">
+          <i class="fa-solid fa-shield-halved"></i> Login Admin
+        </button>
+      </div>
     </div>
   </footer>
 
